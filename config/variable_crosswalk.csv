@@ -1,0 +1,221 @@
+original_name,analysis_name,label,unit,naming_source,unit_review_required
+source_file,source_file,,,lowercase_source,1
+source_row,source_row,,,lowercase_source,1
+FARM_CODE,farm_code_raw,Permanent NFS farm identifier,code,explicit_override,0
+YE_AR,year_raw,Accounting year,year,explicit_override,0
+UAA_SIZE,uaa_ha,Utilised agricultural area,ha,explicit_override,0
+FARM_SYSTEM,sys_sgm,Official SGM farm-system code,code,ift_register,0
+SOIL_CODE,soil_code,Three-digit NFS soil code,code,ift_register,0
+LAND_OWNED_HA,land_own_ha,Land owned by the holding,ha,ift_register,0
+LAND_RENTED_IN_HA,land_rentin_ha,Land rented in,ha,ift_register,0
+LAND_RENTED_IN_EU,land_rentin_eur,Cost of land rented in,EUR,ift_register,0
+LAND_LET_OUT_HA,land_let_ha,Land let out,ha,ift_register,0
+LAND_LET_OUT_EU,land_let_inc_eur,Income from land let out,EUR,ift_register,0
+LAND_FARMED_HA,land_farm_unadj_ha,Unadjusted farmed land area,ha,ift_register,0
+TOTAL_TILLAGE_CROPS_HA,tillage_ha,Total tillage crop area,ha,ift_register,0
+TOTAL_PASTURE_HA,pasture_ha,Total pasture excluding rough grazing,ha,explicit_override,0
+FALLOW_SETASIDE_HA,fallow_ha,Fallow and set-aside area,ha,ift_register,0
+HOUSE_GARDEN_HA,garden_ha,House garden area,ha,ift_register,0
+NON_AGRI_AREA_HA,nonagri_usable_ha,Non-agricultural area potentially usable for farming,ha,ift_register,0
+OTHER_LAND_USE_HA,land_other_ha,Other land unavailable for agricultural production,ha,ift_register,0
+TOTAL_LAND_FARMED_HA,land_farmed_ha,Owned plus rented-in minus let-out land,ha,ift_register,0
+CASUAL_LABOUR_NON_ALLOCABLE_EU,caslab_nonalloc_eur,Non-allocable casual labour cost,EUR,ift_register,0
+CASUAL_LABOUR_TOTAL_ALLOCATED_EU,caslab_alloc_eur,Allocated casual labour cost,EUR,ift_register,0
+LAND_VALUE_INHERITANCE_ACQUST_EU,land_inherit_acq_eur,Land inheritance or acquisition cost,EUR,ift_register,0
+FARM_MD_MARITAL_STATUS,holder_marital,Holder marital-status code,code,ift_register,0
+FARM_MD_GENDER,holder_gender,Holder gender code,code,ift_register,0
+FARM_MD_AGE,holder_age,Holder age,years,ift_register,0
+FARM_MD_OTHER_GAINFUL_ACT_EMP_TY,holder_offfarm,Holder off-farm employment code,code,ift_register,0
+D_TOTAL_LIVESTOCK_UNITS,lu_total,Total grazing livestock units,LU,explicit_override,0
+D_PURCHASED_CONCENTRATES_EU,feed_conc_eur,Purchased concentrates,EUR,ift_register,0
+D_PURCHASED_BULKY_FEED_EU,feed_bulk_eur,Purchased bulky feed,EUR,ift_register,0
+D_HIRED_LABOUR_CASUAL_EXCL_EU,hiredlab_excas_eur,Hired labour excluding allocated casual labour,EUR,ift_register,0
+D_INTER_ENTERPISE_TRANSFERS_EU,interent_trans_eur,Inter-enterprise transfer adjustment,EUR,ift_register,0
+D_SOIL_GROUP,soil_group3,Three-category NFS soil group,code,ift_register,0
+D_LABOUR_UNITS_UNPAID,awu_unpaid,Unpaid family annual work units,AWU,ift_register,0
+D_LABOUR_UNITS_PAID,awu_paid,Paid annual work units,AWU,ift_register,0
+D_LABOUR_UNITS_TOTAL,awu_total,Total annual work units,AWU,ift_register,0
+D_INVESTMENT_IN_MACHINERY,cap_mach_eur,Machinery capital stock at replacement value,EUR,ift_register,0
+D_INVESTMENT_IN_BUILDINGS,cap_bld_eur,Building capital stock at replacement value,EUR,ift_register,0
+D_INVESTMENT_IN_LIVESTOCK,cap_lstock_eur,Average livestock capital value,EUR,ift_register,0
+D_FARM_GROSS_OUTPUT,farm_output_eur,Farm gross output including non-capital support,EUR,explicit_override,0
+D_TOTAL_LIVESTOCK_GROSS_OUTPUT,livestock_output_eur,Total livestock gross output,EUR,explicit_override,0
+D_FARM_DIRECT_COSTS,farm_direct_cost_eur,Canonical farm direct costs,EUR,explicit_override,0
+D_TOTAL_LIVESTOCK_DIRECT_COSTS,lstock_costs_eur,Total livestock direct costs,EUR,ift_register,0
+D_FARM_GROSS_MARGIN_EU,gross_margin_eur,Farm gross margin,EUR,ift_register,0
+D_FARM_TOTAL_OVERHEAD_COSTS_EU,overheads_eur,Farm total overhead costs,EUR,ift_register,0
+D_INTRST_PYMNTS_INC_HP_INTRST_EU,interest_eur,Interest payments including hire-purchase interest,EUR,ift_register,0
+D_DEPRECIATION_OF_MACHINERY_EU,dep_mach_eur,Machinery depreciation and included major repairs,EUR,ift_register,0
+D_DEPRECIATION_OF_BUILDINGS_EU,dep_bld_eur,Building depreciation,EUR,ift_register,0
+D_DEPRECIATION_OF_LAND_IMPS_EU,dep_landimp_eur,Land-improvement depreciation,EUR,ift_register,0
+D_TOTAL_DIRECT_COSTS_EU,direct_costs_alt_eur,Alternative total direct-cost measure,EUR,ift_register,0
+D_TOTAL_COSTS_EU,total_costs_eur,Total farm costs,EUR,ift_register,0
+D_TOTAL_LIVESTOCK_GROSS_MARGIN,lstock_margin_eur,Total livestock gross margin,EUR,ift_register,0
+D_VALUE_OF_FAMILY_LABOUR_EU,fam_lab_value_eur,Imputed value of family labour,EUR,ift_register,0
+D_MNAGEMENT_INVESTMENT_INCOME_EU,mgmt_inv_inc_eur,Management and investment income,EUR,ift_register,0
+D_LABOUR_MGT_INVSTMENT_INCOME_EU,lab_mgmt_inv_inc_eur,"Labour, management and investment income",EUR,ift_register,0
+D_NET_CAPITAL_EXPENDITURE_EU,net_capex_eur,Net capital expenditure,EUR,ift_register,0
+D_FARM_FAMILY_INCOME,ffi_eur,Family farm income,EUR,explicit_override,0
+D_FULLTIME_PARTTIME_IND,farm_time_ind,NFS workload-based part-time or full-time indicator,code,ift_register,0
+D_TOTAL_CASUAL_LABOUR_EU,casual_lab_eur,Total casual labour cost,EUR,ift_register,0
+FARM_FORESTRY_HA,forestry_ha,Grant-eligible farm forestry area,ha,ift_register,0
+WOODLAND_OLD_HA,woodland_ha,Old woodland area,ha,ift_register,0
+ENERGY_CROPS_HA,energycrop_ha,Energy-crop area,ha,ift_register,0
+farm_system_tso_rpt,sys_so,Official Standard Output farm-system code,code,ift_register,0
+Early_RetirementScheme,early_retire_ind,Early-retirement scheme indicator,indicator,ift_register,0
+TOTAL_NEW_BUILDINGS_EU,new_bld_eur,Current-year expenditure on new buildings,EUR,ift_register,0
+Building_Grants,bld_grant_eur,Building capital grants,EUR,ift_register,0
+Capital_Building_Repairs,bld_caprepair_eur,Capital building repairs,EUR,ift_register,0
+D_DAIRY_LSTOCK_UNITS_INCL_BULLS,lu_dairy,Dairy livestock units including bulls,LU,explicit_override,0
+D_CATTLE_LIVESTOCK_UNITS,lu_cattle,Non-dairy cattle livestock units,LU,explicit_override,0
+D_HERD_SIZE_AVG_NO,dairy_cows_n,Average dairy cow herd size,head,ift_register,0
+D_OP_INV_DAIRY_HERD_EU,dairy_inv_open_eur,Opening dairy-herd inventory value,EUR,ift_register,0
+D_CLOS_INV_DAIRY_HERD_EU,dairy_inv_close_eur,Closing dairy-herd inventory value,EUR,ift_register,0
+D_CLOS_INVENTORY_CATTLE_HERD_EU,cattle_inv_close_eur,Closing cattle-herd inventory value,EUR,ift_register,0
+D_OP_INVENTORY_CATTLE_HERD_EU,cattle_inv_open_eur,Opening cattle-herd inventory value,EUR,ift_register,0
+D_TOTAL_CATTLE_NO,cattle_n,Average total cattle numbers,head,ift_register,0
+D_COWS_AVG_NO,cattle_cows_n,Average cows in the cattle enterprise,head,ift_register,0
+D_HEIFER_IN_CALF_AVG_NO,heifer_incalf_n,Average in-calf heifers,head,ift_register,0
+D_CALVES_LT6MTHS_AVG_NO,calf_lt6m_n,Average calves under six months,head,ift_register,0
+D_CALVES_6_12MTHS_AVG_NO,calf_6_12m_n,Average cattle aged six to twelve months,head,ift_register,0
+D_CATTLE_1_2YRS_AVG_NO,cattle_1_2y_n,Average cattle aged one to two years,head,ift_register,0
+D_FEMALE_CATTLE_GT2YRS_AVG_NO,female_cattle_gt2y_n,Average female cattle over two years,head,ift_register,0
+D_BEEF_STOCK_BULLS_AVG_NO,beef_bulls_n,Average beef stock bulls,head,ift_register,0
+D_CATTLE_GT2YRS_AVG_NO,cattle_gt2y_n,Average cattle over two years,head,ift_register,0
+D_MALE_CATTLE_1_2YRS_AVG_NO,male_cattle_1_2y_n,Average male cattle aged one to two years,head,ift_register,0
+D_FEMALE_CATTLE_1_2YRS_AVG_NO,female_cattle_1_2y_n,Average female cattle aged one to two years,head,ift_register,0
+D_MALE_CATTLE_GT2YRS_AVG_NO,male_cattle_gt2y_n,Average male cattle over two years,head,ift_register,0
+D_GROSS_OTPUT_FODDER_CRPS_SLD_EU,fodder_sales_out_eur,Gross output from fodder crops sold,EUR,ift_register,0
+D_OUTPUT_INV_MISC_CASH_CROP_EU,misc_crop_inv_out_eur,Output from miscellaneous cash-crop inventory,EUR,ift_register,0
+D_DIRECT_COST_INV_MISC_CASH_CROP,misc_crop_inv_cost_eur,Direct cost of miscellaneous cash-crop inventory,EUR,ift_register,0
+D_TOTAL_CROPS_GROSS_OUTPUT_EU,crop_output_eur,Total crops gross output,EUR,ift_register,0
+D_DIR_COSTS_FODDER_CROPS_SOLD_EU,fodder_sales_cost_eur,Direct costs of fodder crops sold,EUR,ift_register,0
+D_GROSS_MRGN_FODDER_CROPS_SLD_EU,fodder_sales_gm_eur,Gross margin from fodder crops sold,EUR,ift_register,0
+D_TOTAL_CROPS_DIRECT_COSTS_EU,crop_costs_eur,Total crop direct costs,EUR,ift_register,0
+D_TOTAL_CROPS_GROSS_MARGIN_EU,crop_margin_eur,Total crops gross margin,EUR,ift_register,0
+FERT_USED_VALUE_EU,fert_cost_eur,Fertiliser used value,EUR,ift_register,0
+OTHER_CROP_EXP_OP_INV_VALUE_EU,othcrop_inv_open_eur,Opening inventory of other crop expenses,EUR,ift_register,0
+OTH_CROP_EXP_CLOS_INV_VALUE_EU,othcrop_inv_close_eur,Closing inventory of other crop expenses,EUR,ift_register,0
+D_HORSES_LIVESTOCK_UNITS,lu_horse,Horse livestock units,LU,ift_register,0
+D_HORSES_AVG_NO,horse_n,Average horses,head,ift_register,0
+D_PONIES_AVG_NO,pony_n,Average ponies,head,ift_register,0
+D_MULES_JENNETS_ASSES_AVG_NO,mule_jennet_ass_n,"Average mules, jennets and asses",head,ift_register,0
+TOTAL_MAJOR_IMPROVEMENTS_EU,land_imp_eur,Major land-improvement expenditure,EUR,ift_register,0
+LandImprovementGrantsEu,land_imp_grant_eur,Land-improvement grants,EUR,ift_register,0
+CONC_ALLOCATED_50KGBAGS_NO,conc_alloc_bags,Concentrates allocated in 50kg bags,50kg bags,ift_register,0
+CONC_ALLOCATED_50KGBAGS_EU,conc_alloc_eur,Value of concentrates allocated,EUR,ift_register,0
+TRANS_MISC_EXP_TOTAL_ALLOC_EU,trans_misc_alloc_eur,Allocated transport and miscellaneous expenses,EUR,ift_register,0
+D_TRANSPORT_COSTS_EU,transport_cost_eur,Transport costs,EUR,ift_register,0
+HIRED_MACHINERY_IN_CASH_EU,mach_hire_inc_eur,Income from machinery hire work,EUR,ift_register,0
+OTHER_RECEIPTS_IN_CASH_EU,other_receipts_eur,Other farm-related receipts,EUR,ift_register,0
+MACHINERY_FUEL_QUANTITY_USED_LT,mach_fuel_l,Machinery fuel quantity used,litres,ift_register,0
+MACHINERY_MINOR_REPAIRS_EU,mach_repair_eur,Minor machinery repairs,EUR,ift_register,0
+MACHINERY_TAX_EU,mach_tax_eur,Machinery tax,EUR,ift_register,0
+MACHINERY_INSURANCE_EU,mach_ins_eur,Machinery insurance,EUR,ift_register,0
+BUILDINGS_REPAIRS_UPKEEP_EU,bld_upkeep_eur,Building repairs and upkeep,EUR,ift_register,0
+LAND_GENERAL_UPKEEP_EU,land_upkeep_eur,General land upkeep,EUR,ift_register,0
+D_MACHINRY_OPERATING_EXPENSES_EU,mach_oper_eur,Machinery operating expenses,EUR,ift_register,0
+D_FUEL_LUBS_EU,fuel_lube_eur,Fuel and lubricants cost,EUR,ift_register,0
+OtherMachineryPurchaseEu,othmach_buy_eur,Other machinery purchases,EUR,ift_register,0
+OtherMachineryGrantsEu,othmach_grant_eur,Other machinery grants,EUR,ift_register,0
+OtherMachineryCapitalRepairsEu,othmach_caprepair_eur,Other machinery capital repairs,EUR,ift_register,0
+TOTAL_SALES_TRADEINS_EU,mach_sales_eur,Machinery sales and trade-ins,EUR,ift_register,0
+D_OP_INVENTORY_SHEEP_FLOCK_EU,sheep_inv_open_eur,Opening sheep-flock inventory value,EUR,ift_register,0
+D_CLOS_INVENTORY_SHEEP_FLOCK_EU,sheep_inv_close_eur,Closing sheep-flock inventory value,EUR,ift_register,0
+D_SHEEP_LIVESTOCK_UNITS,lu_sheep,Sheep livestock units,LU,ift_register,0
+D_EWES_AVG_NO,ewes_n,Average ewes,head,ift_register,0
+D_SHEEP_1_2YRS_AVG_NO,sheep_1_2y_n,Average sheep aged one to two years,head,ift_register,0
+D_SHEEP_GT2YRS_AVG_NO,sheep_gt2y_n,Average sheep over two years,head,ift_register,0
+D_RAMS_AVG_NO,rams_n,Average rams,head,ift_register,0
+D_LAMBS_PRE_WEANING_AVG_NO,lamb_prewean_n,Average pre-weaning lambs,head,ift_register,0
+D_OTHER_LAMBS_LT1YR_AVG_NO,lamb_other_lt1y_n,Average other lambs under one year,head,ift_register,0
+D_TOTAL_SHEEP_AVG_NO,sheep_n,Average total sheep,head,ift_register,0
+D_STANDARD_MAN_DAYS,labour_days,Standard man-days required,days,explicit_override,0
+UAA_WEIGHT,survey_weight,Annual NFS population weight,weight,explicit_override,0
+YNG_FRMR_INST_GRNT_TOT_PAY_TY_EU,sub_youngfarmer_eur,Young farmer installation grant,EUR,ift_register,0
+REPS_TOTAL_PAYMENTS_JAN_DEC_EU,sub_reps_eur,REPS payments,EUR,ift_register,0
+DIS_AREA_CMP_ALLOW_TOT_PAY_TY_EU,sub_disadv_eur,Disadvantaged-area compensatory payment,EUR,ift_register,0
+AEOS_TOTAL_PAYMENT_EU,sub_aeos_eur,AEOS payment,EUR,ift_register,0
+REPS_GLAS_TOTAL_PAYMENT_EU,sub_reps_glas_eur,Combined REPS and GLAS payment,EUR,ift_register,0
+LIVESTOCK_DIRECT_PAYMENTS,sub_lstock_direct_eur,Livestock direct payments,EUR,ift_register,0
+CATTLE_SUBSIDIES,sub_cattle_eur,Cattle subsidies,EUR,ift_register,0
+SHEEP_SUBSIDIES,sub_sheep_eur,Sheep subsidies,EUR,ift_register,0
+DAIRY_SUBSIDIES,sub_dairy_eur,Dairy subsidies,EUR,ift_register,0
+MISCELLANEOUS,sub_misc_eur,Miscellaneous non-specific subsidies,EUR,ift_register,0
+TILLAGE_SUBSIDIES,sub_tillage_eur,Tillage subsidies,EUR,ift_register,0
+ORGANIC_SCHEME_TOTAL_PAYMENT_EU,sub_organic_eur,Organic scheme payment,EUR,ift_register,0
+KT_SCHEME_TOTAL_PAYMENT_EU,sub_kt_eur,Knowledge Transfer scheme payment,EUR,ift_register,0
+TOTAL_GRANTS_AND_SUBSIDIES,sub_total_eur,Total non-capital grants and subsidies,EUR,explicit_override,0
+s_PURCHASED_SEED_EU,seed_cost_eur,Purchased seed cost,EUR,ift_register,0
+s_CROP_PROTECTION_EU,crop_protect_eur,Crop-protection cost,EUR,ift_register,0
+s_MACHINERY_HIRE_EU,mach_hire_cost_eur,Machinery hire expense,EUR,ift_register,0
+DAYS_WORKED,work_days,Days worked,days,ift_register,0
+HOURS_WORKED,work_hours,Hours worked,hours,ift_register,0
+FARM_MD_FORMAL_AGRI_TRAINING_YN,farm_md_formal_agri_training_yn,,,lowercase_source,1
+FARM_MD_HGST_FRML_AGRI_TRNG_CODE,farm_md_hgst_frml_agri_trng_code,,,lowercase_source,1
+BLD_s_CURR_NET_VALUE,bld_asset_net_eur,Building asset current net value,EUR,ift_register,0
+BLD_s_ORIG_GROSS_COST,bld_asset_cost_eur,Building asset original gross cost,EUR,ift_register,0
+BLD_s_ORIG_GRANT,bld_asset_grant_eur,Building asset original grant,EUR,ift_register,0
+PMA_s_CURR_NET_VALUE,pma_asset_net_eur,Power machinery asset current net value,EUR,ift_register,0
+PMA_s_ORIG_GROSS_COST,pma_asset_cost_eur,Power machinery asset original gross cost,EUR,ift_register,0
+PMA_s_ORIG_GRANT,pma_asset_grant_eur,Power machinery asset original grant,EUR,ift_register,0
+OMA_s_CURR_NET_VALUE,oma_asset_net_eur,Other machinery asset current net value,EUR,ift_register,0
+OMA_s_ORIG_GROSS_COST,oma_asset_cost_eur,Other machinery asset original gross cost,EUR,ift_register,0
+OMA_s_ORIG_GRANT,oma_asset_grant_eur,Other machinery asset original grant,EUR,ift_register,0
+LAN_s_CURR_NET_VALUE,lan_asset_net_eur,LAN asset-ledger current net value,EUR,ift_register,0
+LAN_s_ORIG_GROSS_COST,lan_asset_cost_eur,LAN asset-ledger original gross cost,EUR,ift_register,0
+LAN_s_ORIG_GRANT,lan_asset_grant_eur,LAN asset-ledger original grant,EUR,ift_register,0
+ENVIR_PAYMENTS_h,envir_payments_h,,,lowercase_source,1
+MISCELLANEOUS_h,miscellaneous_h,,,lowercase_source,1
+DECOUP_FOREST_DISEASE_h,decoup_forest_disease_h,,,lowercase_source,1
+FEMALE_GT2YRS_BREEDNG_AVG_NO,female_gt2yrs_breedng_avg_no,,,lowercase_source,1
+FEMALE_GT2YRS_FATTENING_AVG_NO,female_gt2yrs_fattening_avg_no,,,lowercase_source,1
+FORESTRY_HED,forestry_hed,,,lowercase_source,1
+ENVIR_PAYMENTS,envir_payments,,,lowercase_source,1
+DISEASE_COMPENSATION,disease_compensation,,,lowercase_source,1
+BASIC_DIRECT_ECO_PAYMENT_EU,basic_direct_eco_payment_eu,,,lowercase_source,1
+PowerMachineryPurchaseEu,powermachinerypurchaseeu,,,lowercase_source,1
+PowerMachineryGrantsEu_v1,powermachinerygrantseu_v1,,,lowercase_source,1
+PowerMachineryGrantsEu_v2,powermachinerygrantseu_v2,,,lowercase_source,1
+PowerMachineryCapitalRepairsEu,powermachinerycapitalrepairseu,,,lowercase_source,1
+farm_code,farm_code,,,lowercase_source,1
+year,year,,,explicit_override,1
+farm_id,farm_id,,,explicit_override,1
+id_missing,id_missing,,,lowercase_source,1
+so_observed,farm_system_observed,,,explicit_override,1
+sgm_system,sgm_system,,,lowercase_source,1
+sgm_raw_invalid,sgm_raw_invalid,,,lowercase_source,1
+holder_age_h,holder_age_h,,,lowercase_source,1
+vintage,vintage,,,lowercase_source,1
+so_observed_regime,so_observed_regime,,,lowercase_source,1
+so_m1,so_m1,,,lowercase_source,1
+so_m1_prob,so_m1_prob,,,lowercase_source,1
+so_m1_is_oof,so_m1_is_oof,,,lowercase_source,1
+p_m1_SO1,p_m1_so1,,,lowercase_source,1
+p_m1_SO2A,p_m1_so2a,,,lowercase_source,1
+p_m1_SO2B,p_m1_so2b,,,lowercase_source,1
+p_m1_SO3,p_m1_so3,,,lowercase_source,1
+p_m1_SO4,p_m1_so4,,,lowercase_source,1
+p_m1_SO5,p_m1_so5,,,lowercase_source,1
+p_m1_SO6,p_m1_so6,,,lowercase_source,1
+so_m1sgm,so_m1sgm,,,lowercase_source,1
+so_m1sgm_prob,so_m1sgm_prob,,,lowercase_source,1
+p_m1sgm_SO1,p_m1sgm_so1,,,lowercase_source,1
+p_m1sgm_SO2A,p_m1sgm_so2a,,,lowercase_source,1
+p_m1sgm_SO2B,p_m1sgm_so2b,,,lowercase_source,1
+p_m1sgm_SO3,p_m1sgm_so3,,,lowercase_source,1
+p_m1sgm_SO4,p_m1sgm_so4,,,lowercase_source,1
+p_m1sgm_SO5,p_m1sgm_so5,,,lowercase_source,1
+p_m1sgm_SO6,p_m1sgm_so6,,,lowercase_source,1
+suckler_so_share_grazing,suckler_so_share_grazing,,,lowercase_source,1
+so_rule50_cattle,so_rule50_cattle,,,lowercase_source,1
+empty_record,empty_record,,,lowercase_source,1
+so_h,farm_system_h,,,explicit_override,1
+so_h_source,so_h_source,,,lowercase_source,1
+so_h_model_prob,so_h_model_prob,,,lowercase_source,1
+so_h_model_margin,so_h_model_margin,,,lowercase_source,1
+so_h_conf_tier,so_h_conf_tier,,,lowercase_source,1
+so_h_uncertain,so_h_uncertain,,,lowercase_source,1
+so_h_changed_vs_observed,so_h_changed_vs_observed,,,lowercase_source,1
+m1_disagrees_observed_ref,m1_disagrees_observed_ref,,,lowercase_source,1
+so_h_version,so_h_version,,,lowercase_source,1

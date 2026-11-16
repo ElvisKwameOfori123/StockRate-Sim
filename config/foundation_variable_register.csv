@@ -1,0 +1,51 @@
+variable,unit,definition
+acct_totalcost_alt_gap,EUR,Total cost minus alternative direct cost minus overhead; nominal audit
+acct_directcost_diff,EUR,Alternative direct cost minus gross-margin direct cost; do not substitute
+farm_output_exsupport_eur,EUR,"Farm gross output less total supports; includes inventory changes, not cash sales"
+fixed_asset_stock_eur,EUR stock,Machinery plus buildings replacement-value stock; excludes livestock and land
+depreciation_total_eur,EUR/year,Sum of recorded depreciation fields; not additional to total costs
+purchased_feed_eur,EUR/year,"Concentrate plus bulk feed expenditure; included in livestock costs, not additive"
+support_envir_h_eur,EUR,Unchanged alias of envir_payments_h; harmonised source grouping
+support_misc_h_eur,EUR,Unchanged alias of miscellaneous_h; harmonised source grouping
+support_dfd_h_eur,EUR,Unchanged alias of decoup_forest_disease_h; harmonised source grouping
+acct_support_group_gap,EUR,"Seven harmonised support groups minus total; audit with rounding, no correction"
+r24_farm_output_exsupport_eur,provisional 2024 EUR,Inherited CPI purchasing-power conversion of farm_output_exsupport_eur; not agricultural deflation
+r24_fixed_asset_stock_eur,provisional 2024 EUR,Inherited CPI purchasing-power conversion of fixed_asset_stock_eur; not agricultural deflation
+r24_depreciation_total_eur,provisional 2024 EUR,Inherited CPI purchasing-power conversion of depreciation_total_eur; not agricultural deflation
+r24_purchased_feed_eur,provisional 2024 EUR,Inherited CPI purchasing-power conversion of purchased_feed_eur; not agricultural deflation
+r24_support_envir_h_eur,provisional 2024 EUR,Inherited CPI purchasing-power conversion of support_envir_h_eur; not agricultural deflation
+r24_support_misc_h_eur,provisional 2024 EUR,Inherited CPI purchasing-power conversion of support_misc_h_eur; not agricultural deflation
+r24_support_dfd_h_eur,provisional 2024 EUR,Inherited CPI purchasing-power conversion of support_dfd_h_eur; not agricultural deflation
+female_gt2_inventory_n,average heads,Raw female >2 through 2022; breeding plus fattening from 2023; candidate
+female_gt2_source_rule,code,0=old category; 1=2023+ split sum; 2=2023+ missing split; not EF approval
+cattle_inventory_raw_gap,heads,Raw candidate category sum minus total cattle
+cattle_inventory_h_gap,heads,Candidate sum after female release reconstruction minus total cattle; audit only
+sample_fdn_strict,flag,Activity with land/LU/account identity checks
+sample_fdn_econ,flag,Strict sample plus positive combined livestock output and direct costs
+sample_fdn_controls,flag,Optional complete age18-100 and soil1-3 sample; no filling
+ln_sr_fdn,log,Natural logarithm; nonpositive values remain missing
+ln_uaa_fdn,log,Natural logarithm; nonpositive values remain missing
+ln_lsout_r24_fdn,log,Natural logarithm; nonpositive values remain missing
+ln_lscost_r24_fdn,log,Natural logarithm; nonpositive values remain missing
+l1_ln_sr_fdn,lagged ln_sr_fdn,Previous accounting year only; missing across gaps and at entry
+l1_ln_uaa_fdn,lagged ln_uaa_fdn,Previous accounting year only; missing across gaps and at entry
+l1_ln_lsout_r24_fdn,lagged ln_lsout_r24_fdn,Previous accounting year only; missing across gaps and at entry
+l1_ln_lscost_r24_fdn,lagged ln_lscost_r24_fdn,Previous accounting year only; missing across gaps and at entry
+l1_other_grazing_lu,lagged other_grazing_lu,Previous accounting year only; missing across gaps and at entry
+l1_holder_age_h,lagged holder_age_h,Previous accounting year only; missing across gaps and at entry
+l1_soil_group3,lagged soil_group3,Previous accounting year only; missing across gaps and at entry
+l1_awu_total,lagged awu_total,Previous accounting year only; missing across gaps and at entry
+l1_labour_days,lagged labour_days,Previous accounting year only; missing across gaps and at entry
+l1_fixed_asset_stock_eur,lagged fixed_asset_stock_eur,Previous accounting year only; missing across gaps and at entry
+dln_sr_fdn,log change,"Adjacent-year log stocking-rate change; observed outcome, not ex ante input"
+pair_fdn_econ,flag,Adjacent same-system pair with both economic/land samples eligible
+pair_fdn_observed,flag,Economic pair; both years >=2014 official reference system labels
+fdn_train_observed,flag,Primary prospective training pairs ending through 2021
+fdn_holdout_observed,flag,Reserved 2022-2024 official-label pairs; do not tune on outcomes
+pair_fdn_landstable,flag,Optional descriptive sensitivity: pasture changes within 5%; selects on realised land
+fdn_mean_training_row,flag,Rows used for training-only farm means
+trmean_ln_sr_fdn,training mean,2014-2021 observed-label eligible farm mean; never uses holdout
+trmean_ln_uaa_fdn,training mean,2014-2021 observed-label eligible farm mean; never uses holdout
+trmean_ln_lsout_r24_fdn,training mean,2014-2021 observed-label eligible farm mean; never uses holdout
+trmean_ln_lscost_r24_fdn,training mean,2014-2021 observed-label eligible farm mean; never uses holdout
+fdn_farm_seen_training,flag,Has eligible observed-label 2014-2021 training row

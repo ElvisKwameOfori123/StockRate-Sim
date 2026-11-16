@@ -1,0 +1,42 @@
+{
+  "inventory_source_sha256": "e303877a853ed976e12b2b052e1617d2f4ffd99f7c617fad3b814cac1a4f317b",
+  "inventory_source": "EPA Ireland NID 2026",
+  "source_url": "https://www.epa.ie/publications/monitoring--assessment/climate-change/air-emissions/Ireland-NID-2026.pdf",
+  "cow_population_evidence": {
+    "pdf_page": 183,
+    "printed_page": 167
+  },
+  "noncow_cohort_evidence": {
+    "pdf_pages": [
+      184,
+      185,
+      186
+    ],
+    "printed_pages": [
+      168,
+      169,
+      170
+    ]
+  },
+  "nfs_evidence": {
+    "source": "0052-02_nfs_2018_2024_including_variable_listing.xlsx",
+    "sheet": "Variable Listing",
+    "dairy_average": "A61:C61",
+    "cattle_average": "A67:C67",
+    "total_cattle": "A66:C66"
+  },
+  "cow_average_head_convention": "supported for national-factor proxy; not farm-specific diet/management validation",
+  "duration_rule": "Do not discount NFS annual-average cows again for time on farm",
+  "noncow_convention": "cohort/lifetime-derived inventory rates retained as conditional proxies",
+  "remaining_mapping": "calf sex, heifer purpose, age/in-calf overlap and dairy-bull coverage",
+  "kg_ch4_primary_unit": true,
+  "gwp_selected": false,
+  "estimation_scope": "economic estimation can proceed with verified price inputs; full-herd CH4 policy results remain assumption-dependent",
+  "official_pdf_factor_values_checked": 286,
+  "official_spreadsheet_factor_values_verified": 550,
+  "national_inventory_year_pathway_reproductions": 50,
+  "national_inventory_reproduction_passed": true,
+  "default_conditional_scenario": "national calf sex and in-calf heifer purpose mix; explicit assumption",
+  "heifer_sensitivity": "farm cow-enterprise share; national fallback where no valid cows",
+  "full_herd_method": "national-inventory-consistent proxy, with explicit farm allocation and exposure assumptions"
+}

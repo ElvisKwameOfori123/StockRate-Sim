@@ -1,0 +1,17 @@
+{
+  "version": "behaviour_v1",
+  "purpose": "Step 4 farmer behaviour: conditional logit over the Step 3 herd-size alternatives",
+  "choice_set_version": "choice_set_v1",
+  "income_unit": "change in FFI per inherited bovine LU, in EUR 100 (real 2024)",
+  "friction_terms": "k^2 separately for contraction and expansion, k = ln(LU_alt / LU_t-1)",
+  "hurdle_threshold": 0.05,
+  "year_terms": {"A": "year-specific coefficient on k", "B": "k and k x (year - 2020)"},
+  "samples": {
+    "main": "2015-2024, observed-reference labels both years, pasture change within 5%",
+    "historical_2001_2014": "2001-2014, pasture change within 5%, all label sources",
+    "all_years": "2001-2024, pasture change within 5%, all label sources"
+  },
+  "selection_rule": "Version B replaces A only if it improves both held-out-farm and 2022-2024 backcast mean log-likelihood in that system. Fixed before results were seen.",
+  "validation": {"folds": 5, "seed": 20261031, "backcast_train_last_year": 2021, "backcast_test_years": [2022, 2023, 2024]},
+  "reporting_tax_eur_per_lu": 100
+}

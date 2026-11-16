@@ -1,0 +1,20 @@
+# GitHub holds code and settings only.
+# Never commit NFS data, farm-level files, results or the manuscript.
+data/
+outputs/
+logs/
+manuscript/
+*.dta
+*.ster
+*.gph
+*.smcl
+*.log
+*PRIVATE*
+*.docx
+*.xlsx
+
+# Local settings and runtime
+config/local.json
+.runtime/
+__pycache__/
+*.pyc

@@ -1,0 +1,12 @@
+nfs_variable,inventory_category,annex_population_cell,mapping_status,unresolved_check,factor_approved,factor_catalogue
+dairy_cows_n,Dairy cows,A5,direct_category_candidate,Verify annual average heads and cow-factor exposure basis,0,2026 Tables 5.4 and 5.5 supplied; imported 2000-2024
+cattle_cows_n,Suckler/other cows,A7,direct_category_candidate,Verify cattle enterprise cows equal suckler inventory category,0,2026 Tables 5.4 and 5.5 supplied; imported 2000-2024
+calf_lt6m_n + calf_6_12m_n,Male and female cattle under 1 year,A11:A12,split_required,NFS age counts do not identify sex; no silent 50:50 allocation,0,2026 Tables 5.4 and 5.5 supplied; imported 2000-2024
+male_cattle_1_2y_n,Male cattle 1-2 years,A14,exposure_review,Census/lifetime partition factors may differ from annual-average exposure,0,2026 Tables 5.4 and 5.5 supplied; imported 2000-2024
+female_cattle_1_2y_n,Female cattle 1-2 years,A15,exposure_and_overlap_review,Check whether in-calf heifers excluded from this source age group,0,2026 Tables 5.4 and 5.5 supplied; imported 2000-2024
+male_cattle_gt2y_n,Male cattle over 2 years,A17,exposure_review,Check breeding bulls excluded and annual exposure compatibility,0,2026 Tables 5.4 and 5.5 supplied; imported 2000-2024
+female_gt2_inventory_n,Female cattle over 2 years,A18,release_and_overlap_review,2023+ breeding+fattening reconstruction; check cow/heifer exclusions,0,2026 Tables 5.4 and 5.5 supplied; imported 2000-2024
+heifer_incalf_n,Dairy and beef in-calf heifers,A8:A9,split_and_overlap_required,No dairy/beef split observed; do not assign by farm system alone,0,2026 Tables 5.4 and 5.5 supplied; imported 2000-2024
+beef_bulls_n,Bulls for breeding,A19,definition_review,Check whether dairy bulls also represented; do not add aggregate LU bulls,0,2026 Tables 5.4 and 5.5 supplied; imported 2000-2024
+cattle_n,Total cattle,A4,reconciliation_only,Aggregate denominator; never add again to the category sum,0,2026 Tables 5.4 and 5.5 supplied; imported 2000-2024
+lu_bovine,Bovine livestock units,,intensity_only,LU are not animal heads; do not multiply by kg CH4 per head factors,0,2026 Tables 5.4 and 5.5 supplied; imported 2000-2024

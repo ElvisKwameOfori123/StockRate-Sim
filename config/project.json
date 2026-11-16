@@ -1,0 +1,8 @@
+{
+  "source_panel": "data/raw/NFS_2000_2024_harmonised_nfs_so_h14_v1.0_PANEL.dta",
+  "year_start": 2000,
+  "year_end": 2024,
+  "money_base_year": 2024,
+  "expected_source_rows": 25448,
+  "expected_source_farms": 3217
+}

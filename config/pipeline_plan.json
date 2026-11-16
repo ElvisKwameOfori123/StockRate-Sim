@@ -1,0 +1,74 @@
+{
+  "updated": "2026-10-30",
+  "stages": [
+    {
+      "id": "A",
+      "name": "Python panel preparation",
+      "status": "executed_python_checks_passed",
+      "module": "code/1_data_preparation/01_prepare_panel.py"
+    },
+    {
+      "id": "B",
+      "name": "Inherited price inventory",
+      "status": "executed_incomplete_prices_documented",
+      "module": "code/1_data_preparation/02_inventory_prices.py"
+    },
+    {
+      "id": "C",
+      "name": "Native Stata validation",
+      "status": "executed_native_checks_passed",
+      "module": "code/1_data_preparation/checks/validate_prepared.do"
+    },
+    {
+      "id": "D",
+      "name": "Accounting and analysis samples",
+      "status": "executed_additive_foundation_python_native_crosschecks_passed",
+      "module": "code/1_data_preparation/04_model_foundation.py"
+    },
+    {
+      "id": "E",
+      "name": "Verified full-period prices",
+      "status": "executed_cso_cpi_verified_11_analyst_linked_official_indices_2000_2024_native_checks",
+      "module": "code/1_data_preparation/09_prices_and_cpi.py"
+    },
+    {
+      "id": "F",
+      "name": "Animal-based methane accounting",
+      "status": "executed_official_precision_50_national_totals_reproduced_conditional_farm_composition_scenarios",
+      "module": "code/1_data_preparation/11_methane_basis.py"
+    },
+    {
+      "id": "G",
+      "name": "Observed adjustment description",
+      "status": "executed_descriptives_and_persistence_benchmark",
+      "module": "code/1_data_preparation/checks/validate_accounts.do"
+    },
+    {
+      "id": "H",
+      "name": "Economic response equations",
+      "status": "executed_full_panel_FE_RE_CRE_FD_comparison_conditional_accounting",
+      "module": "code/2_regressions/03_panel_estimators.do"
+    },
+    {
+      "id": "I",
+      "name": "Behavioural candidates",
+      "status": "executed_continuous_candidate_hurdle_age_comparison_source_audit_monetary_identification_unresolved",
+      "module": "code/4_behaviour/02_income_only_model.do"
+    },
+    {
+      "id": "J",
+      "name": "Temporal validation and selection",
+      "status": "forecast_limitations_retained_not_a_progression_gate_estimator_and_gridfree_diagnostics_completed"
+    },
+    {
+      "id": "K",
+      "name": "Recursive emissions policy engine",
+      "status": "executed_four_instrument_diagnostic_engine_verified_not_validated_policy_estimates"
+    },
+    {
+      "id": "L",
+      "name": "Uncertainty and paper outputs",
+      "status": "executed_100_conditional_farm_bootstraps_aggregate_figures_reviewer_matrix_scientific_limits_explicit"
+    }
+  ]
+}

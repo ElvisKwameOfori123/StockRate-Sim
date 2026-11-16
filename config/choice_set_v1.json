@@ -1,0 +1,22 @@
+{
+  "version": "choice_set_v1",
+  "purpose": "Step 3 economic alternatives: herd-size choice sets built from the selected Stage 1 CRE equations, anchored on previous-year observed accounts",
+  "seed": 20261030,
+  "decision": "bovine LU at t relative to t-1 on fixed t-1 pasture; k = ln(LU_t / LU_t-1)",
+  "variants": {
+    "main_J20": {"ratio_bounds": [0.5, 2.0], "alternatives": 20, "role": "main"},
+    "J10": {"ratio_bounds": [0.5, 2.0], "alternatives": 10, "role": "grid-resolution robustness"},
+    "J40": {"ratio_bounds": [0.5, 2.0], "alternatives": 40, "role": "grid-resolution robustness"},
+    "narrow_J20": {"ratio_bounds": [0.75, 1.25], "alternatives": 20, "role": "narrower-range robustness"}
+  },
+  "sampling": "equal-width bands in k; the observed k is kept exactly in its own band; one uniform draw inside every other band",
+  "simulation_2024": "main bounds and number of alternatives, band midpoints, anchored on 2024 accounts; no chosen alternative",
+  "gwp100_ch4": 28,
+  "methane_basis": "ch4v_total_natmix_kg per bovine LU at t-1, scaled by the alternative herd; lo/hi composition bounds kept as sensitivity",
+  "nitrates_flag": {
+    "organic_n_kg_per_bovine_lu": 85,
+    "limits_kg_n_per_ha": [170, 220],
+    "status": "ASSUMED flag only, not a constraint: bovine LU per pasture ha times an assumed average organic N per LU. Check against S.I. 113/2022 excretion rates before using it as a feasibility bound."
+  },
+  "min_cell_count_for_aggregate_tables": 5
+}

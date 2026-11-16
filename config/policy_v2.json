@@ -1,0 +1,73 @@
+{
+  "version": "policy_v2",
+  "purpose": "Step 5: BAU 2025-2030, then four instruments and HalfD, using Step 3 economics and Step 4 behaviour",
+  "behaviour_model": "set by behaviour_spec below (main = extension)",
+  "years": [
+    2025,
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "baseline_year": 2024,
+  "grid_nodes": 400,
+  "annual_ratio_bounds": [
+    0.5,
+    2.0
+  ],
+  "absolute_ratio_bounds": [
+    0.25,
+    2.0
+  ],
+  "gwp100_ch4": 28,
+  "rearing_income_scenarios": {
+    "low": 0.0,
+    "central": 0.373,
+    "high": 0.488
+  },
+  "rearing_central": "central",
+  "bau": {
+    "main": "flat",
+    "sensitivities": [
+      "historical_trend"
+    ],
+    "flat": "year term calibrated each year so each system's weighted herd stays at its 2024 level with no policy (constant real 2024 prices)",
+    "historical_trend": "year term calibrated to each system's mean annual log herd change in the 2015-2024 behaviour sample"
+  },
+  "lu_tax_eur_per_lu": [
+    25,
+    50,
+    100,
+    200,
+    300
+  ],
+  "methane_charge_eur_per_tco2e": [
+    10,
+    25,
+    50,
+    100
+  ],
+  "cap_reductions_2030_vs_2024": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "cap_ramp": "linear from 2024 level to the 2030 target",
+  "cap_max_price": 100000,
+  "halfD": {
+    "definition": "contraction friction (k^2 term) and contraction hurdle multiplied by lambda_t, falling linearly from 1 in 2024 to 0.5 in 2030; expansion terms unchanged",
+    "main": "own flat BAU recalibrated under HalfD, so HalfD changes how farms respond to a price, not the no-policy herd",
+    "sensitivity": "flat_halfD_release: HalfD with the no-HalfD BAU year terms, which also lets the no-policy herd fall",
+    "status": "hypothetical scenario, not an empirically verified programme"
+  },
+  "incidence": {
+    "P1": "tax or auctioned permits, revenue retained by government",
+    "P2": "tax, revenue returned as an equal per-farm payment",
+    "P3": "auctioned permits, revenue retained (same as P1 at the same price)",
+    "P4": "grandfathered permits allocated on 2024 shares"
+  },
+  "common_methane_target": "LU cap solved so that 2030 methane equals that under the 10% methane cap (central, no HalfD)",
+  "behaviour_spec": "extension",
+  "behaviour_spec_note": "extension = adopted leisure/capital model per system (outputs/behaviour_v1/extension_decision.json: dairy hours, cattle capital-shifted frictions); income_only = Step 4 model A, kept as comparison in outputs/*_income_only"
+}

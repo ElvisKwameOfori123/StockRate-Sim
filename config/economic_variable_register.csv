@@ -1,0 +1,40 @@
+variable,definition
+econ_ln_sr,Log bovine LU/pasture ha; decision-margin regressor
+econ_ln_sr2,Squared log stocking rate; curvature candidate
+econ_ln_pasture,Log pasture area; held fixed in alternatives
+econ_asinh_other,Asinh non-bovine LU residual; rounding negatives retained
+econ_ln_output,Log observed combined livestock output; verified 2024 purchasing-power EUR
+econ_ln_cost,Log observed combined livestock cost; verified 2024 purchasing-power EUR
+econ_full_sample,Main eligible economic panel 2000-2024; harmonised systems retained
+econ_sample,Positive-account official-label economic sample; no automatic trimming
+econ_y2001,Year indicator; only years inside each estimation window enter its model
+econ_y2002,Year indicator; only years inside each estimation window enter its model
+econ_y2003,Year indicator; only years inside each estimation window enter its model
+econ_y2004,Year indicator; only years inside each estimation window enter its model
+econ_y2005,Year indicator; only years inside each estimation window enter its model
+econ_y2006,Year indicator; only years inside each estimation window enter its model
+econ_y2007,Year indicator; only years inside each estimation window enter its model
+econ_y2008,Year indicator; only years inside each estimation window enter its model
+econ_y2009,Year indicator; only years inside each estimation window enter its model
+econ_y2010,Year indicator; only years inside each estimation window enter its model
+econ_y2011,Year indicator; only years inside each estimation window enter its model
+econ_y2012,Year indicator; only years inside each estimation window enter its model
+econ_y2013,Year indicator; only years inside each estimation window enter its model
+econ_y2014,Year indicator; only years inside each estimation window enter its model
+econ_y2015,Year indicator; only years inside each estimation window enter its model
+econ_y2016,Year indicator; only years inside each estimation window enter its model
+econ_y2017,Year indicator; only years inside each estimation window enter its model
+econ_y2018,Year indicator; only years inside each estimation window enter its model
+econ_y2019,Year indicator; only years inside each estimation window enter its model
+econ_y2020,Year indicator; only years inside each estimation window enter its model
+econ_y2021,Year indicator; only years inside each estimation window enter its model
+econ_y2022,Year indicator; only years inside each estimation window enter its model
+econ_y2023,Year indicator; only years inside each estimation window enter its model
+econ_y2024,Year indicator; only years inside each estimation window enter its model
+econ_margin_r24,Combined livestock gross margin in 2024 purchasing-power EUR
+econ_margin_ha,Descriptive ratio; combined output/LU is not enterprise milk or beef yield
+econ_ffi_uaa_ha,Descriptive ratio; combined output/LU is not enterprise milk or beef yield
+econ_output_bovine_lu,Descriptive ratio; combined output/LU is not enterprise milk or beef yield
+econ_ch4_pasture_ha,Descriptive ratio; combined output/LU is not enterprise milk or beef yield
+econ_persist_output,"Last adjacent-year same-system eligible real account; benchmark, not fitted response"
+econ_persist_cost,"Last adjacent-year same-system eligible real account; benchmark, not fitted response"
