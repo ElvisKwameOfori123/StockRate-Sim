@@ -16,22 +16,16 @@ choices (auctioned or grandfathered permits, revenue kept or recycled) can be co
 and the farms an instrument would reach hardest are flagged early. Results are conditional
 simulations, not forecasts.
 
+## What it can be used for
+
+- Comparing a livestock-unit tax with a tradable cap before either is introduced.
+- Testing design choices: auctioned or free permits, revenue kept or returned to farmers.
+- Seeing which farm types lose most income, and which farms cut herds first.
+- Estimating permit prices, government revenue and the methane that follows from herd cuts.
+
 ## Part of a strategic foresight system
 
-Strategic foresight is the ability to perceive, make sense of and act upon different ideas of the
-future emerging in the present (OECD, 2021). These repositories form one such system for
-anticipating the transition of Irish agriculture; each plays one role.
-
-| Role | Repository | Question it answers |
-|---|---|---|
-| Perceive: signals of change | [GOBLIN-Spatial](https://github.com/ElvisKwameOfori123/GOBLIN-Spatial) | How have livestock systems changed in every place, 2015–2025? |
-| Perceive: the present, farm by farm | [AgriSyn v2](https://github.com/ElvisKwameOfori123/agrisyn_v0.2) | Which farms, of what kind, are where today? |
-| Make sense: a shared view | [GOBLIN-Spatial Explorer](https://github.com/ElvisKwameOfori123/GOBLIN-Spatial-Explorer) | What does that change look like for a place, county or catchment? |
-| **Act: test instruments** | **StockRate-Sim (this repository)** | **How would farms respond to a livestock tax or a tradable cap?** |
-| Act: stress-test a pathway | [AgriSyn NZ](https://github.com/ElvisKwameOfori123/Agrisyn_NZ) | Who carries the 2050 net-zero land transition? |
-| Learn: a past transition | [E-SEAT](https://github.com/ElvisKwameOfori123/E-SEAT) | Does land use lock in when a demand signal weakens? (US Corn Belt) |
-
-*OECD (2021), Towards a strategic foresight system in Ireland, OECD Policy Brief.*
+This model is one of my strategic foresight models for Irish agriculture, each answering one part of the question of how the sector can change. See [my profile](https://github.com/ElvisKwameOfori123) for how they fit together.
 
 ## The model in six stages
 
