@@ -26,7 +26,8 @@ All files the model reads but does not make sit under one folder, `inputs/` (set
 
 Step `07_fetch_official_sources.py` hashes these files and downloads any public one that is missing.
 The two annex methane factor tables as supplied (`IIR2026_annex_{enteric,manure}_CH4_factors.txt`) are
-small public tables kept in `config/official_tables/`. `config/input_contracts.json` specifies the
+small public tables read from `config/official_tables/`, together with `cpi_official_verification.csv`.
+They are not in the repository: transcribe them from the EPA inventory annex and the CSO CPI. `config/input_contracts.json` specifies the
 required columns and rules for each public table.
 
 The variable names, labels and units first taken from the IFT BioSim register are kept in
@@ -35,7 +36,7 @@ The variable names, labels and units first taken from the IFT BioSim register ar
 ## 3. Software
 
 - Python 3.12 with `requirements.txt` (pandas, numpy, scipy, matplotlib, openpyxl, pypdf).
-- Stata 19 (StataNow SE), used for the panel estimators, conditional logit and mixed logit. Set its path with `-StataExe` in `run_all.ps1` if it is not at `C:\Program Files\StataNow19\StataSE-64.exe`.
+- Stata 16 or newer (developed on StataNow 19 SE), used for the panel estimators, conditional logit and mixed logit, and for the Stata version of stages 2-6. `run_all.ps1` finds it automatically; otherwise set its path with `-StataExe`.
 
 ## 4. What is written where
 

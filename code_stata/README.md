@@ -52,7 +52,8 @@ output file was compared number by number:
   significant digits.
 - Validation steps (23, 26, 28): agree to 4 or more significant digits. Python fits the
   conditional logit with its own optimiser, Stata uses `clogit`, which converges more tightly.
-- Policy engine and tables: see the reproduction note in the package's `START_HERE.md`.
+- Policy engine and tables: identical to the Python results. Every paper and supplementary table
+  matches character for character, and a run from empty folders reproduces them.
 
 File hashes recorded in the check files differ where a hashed file was itself written by Stata
 (Stata lays the text out differently); the numbers in those files are the same.
