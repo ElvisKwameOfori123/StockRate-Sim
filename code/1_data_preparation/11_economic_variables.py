@@ -63,8 +63,8 @@ def main():
             consecutive_same_system_pairs=int(consecutive.sum()),within_sr_sd=(g.sr_bovine_pasture-means).std(),
             between_farm_mean_sr_sd=g.groupby('farm_id').sr_bovine_pasture.mean().std()))
     pd.DataFrame(panel).to_csv(ROOT/'outputs/tables/economic_panel_diagnostics.csv',index=False)
-    d.loc[full].groupby(['year','farm_system_h']).size().rename('n').to_csv(ROOT/'outputs/audit/economic_sample_counts.csv')
-    d.loc[sample].groupby(['year','farm_system_h']).size().rename('n').to_csv(ROOT/'outputs/audit/economic_recent_validation_counts.csv')
+    d.loc[full].groupby(['year','farm_system_h']).size().rename('n').to_csv(ROOT/'outputs/checks/economic_sample_counts.csv')
+    d.loc[sample].groupby(['year','farm_system_h']).size().rename('n').to_csv(ROOT/'outputs/checks/economic_recent_validation_counts.csv')
     with pd.read_stata(source,iterator=True,convert_categoricals=False) as r:labels=r.variable_labels()
     labels.update({k:v[:80] for k,v in definitions.items()})
     target=ROOT/'data/processed/nfs_economic_inputs_v0_7.dta'
@@ -73,7 +73,7 @@ def main():
         data_label='Economic input sample; farm metrics/system summaries/panel diagnostics')
     pd.DataFrame([dict(variable=k,definition=v) for k,v in definitions.items()]).to_csv(ROOT/'config/economic_variable_register.csv',index=False)
     assert sha256(source)==before
-    write_json(ROOT/'outputs/audit/economic_inputs_audit.json',dict(rows=len(d),economic_full_panel_rows=int(full.sum()),economic_recent_rows=int(sample.sum()),
+    write_json(ROOT/'outputs/checks/economic_inputs_audit.json',dict(rows=len(d),economic_full_panel_rows=int(full.sum()),economic_recent_rows=int(sample.sum()),
         source_unchanged=True,source_sha256=before,models_fitted=False))
     print(f'Economic inputs: {int(full.sum()):,} main 2000-2024 farm-years; {int(sample.sum()):,} recent validation rows; all {len(d):,} rows retained.')
 

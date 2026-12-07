@@ -10,7 +10,6 @@ No behaviour is estimated here. Farm-level files stay under ignored data/.
 import json
 import sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'.runtime'))
 import numpy as np
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # code/: common.py, policy_engine.py
@@ -24,7 +23,7 @@ CH4=['ch4v_total_natmix_kg','ch4v_total_lo_kg','ch4v_total_hi_kg']
 
 
 def load_response_models():
-    # Same provenance gate as 18_build_economic_alternatives.py.
+    # Same provenance gate as code/2_regressions/05_select_cre_models.py.
     folder=ROOT/'outputs/stage1_review/CRE_principal'
     audit=json.loads((folder/'verification.json').read_text())
     source=folder/'economic_models_CRE_selected.json'
@@ -192,7 +191,7 @@ def main():
                 median_delta_ffi_per_lu0_eur=float((one.delta_ffi/one.lu0).median())))
     pd.DataFrame(signal).to_csv(OUT/'marginal_income_signal.csv',index=False)
     assert sha256(SOURCE)==before
-    write_json(OUT/'choice_set_audit.json',dict(version=CFG['version'],source_sha256=before,
+    write_json(ROOT/'outputs/checks/choice_set_audit.json',dict(version=CFG['version'],source_sha256=before,
         stage1_model_export_sha256=model_hash,stage1_forms={f'{s}_{t}':m['form'] for (s,t),m in models.items()},
         adjacent_same_system_cases=len(cases),zero_change_reproduces_accounts=True,variants=audit,
         simulation_2024_farms=len(b),seed=CFG['seed'],source_unchanged=True,

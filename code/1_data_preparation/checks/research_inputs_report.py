@@ -26,11 +26,11 @@ def main():
     for a,b in [('mean_cow_ch4_kg','ch4_cows_total_kg'),('cow_share_low_mean','ch4_cow_share_lo'),
                 ('cow_share_high_mean','ch4_cow_share_hi')]:
         np.testing.assert_allclose(m[a],m[b],rtol=1e-6,atol=1e-7)
-    price=json.loads((ROOT/'outputs/audit/official_prices_audit.json').read_text())
-    methane=json.loads((ROOT/'outputs/audit/emissions_basis_audit.json').read_text())
-    national=json.loads((ROOT/'outputs/audit/official_inventory_replication.json').read_text())
-    overlap=pd.read_csv(ROOT/'outputs/audit/price_vintage_overlap_differences.csv')
-    old=pd.read_csv(ROOT/'outputs/audit/inherited_prices_cso_comparison.csv')
+    price=json.loads((ROOT/'outputs/checks/official_prices_audit.json').read_text())
+    methane=json.loads((ROOT/'outputs/checks/emissions_basis_audit.json').read_text())
+    national=json.loads((ROOT/'outputs/checks/official_inventory_replication.json').read_text())
+    overlap=pd.read_csv(ROOT/'outputs/checks/price_vintage_overlap_differences.csv')
+    old=pd.read_csv(ROOT/'outputs/checks/inherited_prices_cso_comparison.csv')
     result=dict(dataset=str(dataset.relative_to(ROOT)),dataset_sha256=sha256(dataset),
         cpi_years_verified=25,real_euro_columns_verified=price['existing_real_euro_columns_checked'],
         annual_agricultural_series=11,price_year_series_crosschecks=275,
@@ -41,7 +41,7 @@ def main():
         price_input_gaps_resolved=True,cow_average_head_convention_supported=True,
         full_herd_ch4_method='inventory-consistent conditional proxy with explicit composition scenarios',
         measured_farm_emissions_validated=False,behavioural_estimation_run=False,policy_simulation_run=False)
-    write_json(ROOT/'outputs/audit/research_inputs_independent_crosscheck.json',result)
+    write_json(ROOT/'outputs/checks/research_inputs_independent_crosscheck.json',result)
     lines=['# Verified research inputs: current status','',
         'Updated 29 October 2026. This supersedes the price and emissions-input status in the earlier v0.1-v0.4 preparation notes.','',
         '## What is now resolved','',
@@ -75,7 +75,7 @@ def main():
         '- Latest dataset: `data/processed/nfs_research_inputs_v0_6.dta` (all 25,448 rows retained).',
         '- Verified annual prices: `data/external/annual_prices_cso_linked_2000_2024.csv`.',
         '- Official full-precision factors: `data/external/methane_factors_2026_official_precision.csv`.',
-        '- National reconstruction: `outputs/audit/national_inventory_reconstruction.csv`.',
+        '- National reconstruction: `outputs/checks/national_inventory_reconstruction.csv`.',
         '- Farm composition assumptions: `data/external/epa_national_composition_assumptions.csv`.',
         '- Method decisions: `config/emissions_method_decisions.json`.',
         '- Source snapshots and hashes: `data/external/official_downloads/source_manifest.json`.',

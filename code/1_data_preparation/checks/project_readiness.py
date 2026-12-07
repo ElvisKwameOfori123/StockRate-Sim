@@ -11,7 +11,7 @@ from common import ROOT, initialise, write_json
 
 def main():
     initialise()
-    audit_path = ROOT / "outputs/audit/preparation_audit.json"
+    audit_path = ROOT / "outputs/checks/preparation_audit.json"
     prep = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else {}
     plan = json.loads((ROOT / "config/pipeline_plan.json").read_text(encoding="utf-8"))
     prices_path = ROOT / "data/external/annual_prices_provisional.csv"
@@ -19,7 +19,7 @@ def main():
     if prices_path.exists():
         prices = pd.read_csv(prices_path)
         missing_years = prices.loc[prices.inherited_indices_present.ne(1), "year"].astype(int).tolist()
-    verified_path=ROOT / "outputs/audit/research_inputs_independent_crosscheck.json"
+    verified_path=ROOT / "outputs/checks/research_inputs_independent_crosscheck.json"
     verified=json.loads(verified_path.read_text()) if verified_path.exists() else {}
     if verified.get("price_input_gaps_resolved"):
         missing_years=[]
@@ -40,17 +40,17 @@ def main():
         "independent_price_verification": ("CSO_CPI_verified_explicit_official_index_linking" if verified else "pending"),
         "methane_factors": ("official_precision_national_reconstruction_passed_conditional_farm_method" if verified else
                            "annual_2026_factors_imported_proxy_only_exposure_unapproved"
-                            if (ROOT / "outputs/audit/bovine_methane_proxy_audit.json").exists()
+                            if (ROOT / "outputs/checks/bovine_methane_proxy_audit.json").exists()
                             else "not_configured"),
         "estimation_and_policy": ("full_panel_estimator_comparison_and_observed_behaviour_benchmarks_completed_structural_policy_choice_pending"
-                                  if (ROOT / "outputs/audit/panel_behaviour_stage_status.json").exists() else
+                                  if (ROOT / "outputs/checks/panel_behaviour_stage_status.json").exists() else
                                   "initial_full_panel_economic_equations_implemented_behaviour_and_policy_pending"
-                                  if (ROOT / "outputs/audit/economic_stage_status.json").exists() else "not_implemented"),
+                                  if (ROOT / "outputs/checks/economic_stage_status.json").exists() else "not_implemented"),
         "input_contracts": "config/input_contracts.json",
         "latest_input_verification": verified,
         "stages": plan["stages"],
     }
-    write_json(ROOT / "outputs/audit/project_readiness.json", status)
+    write_json(ROOT / "outputs/checks/project_readiness.json", status)
     lines = ["# Project readiness", "", "This is a preparation/planning report, not model validation.", "",
              f"- Prepared file present: {status['prepared_file_present']}",
              f"- Farm-years in preparation audit: {prep.get('records', 'not run')}",
@@ -69,7 +69,7 @@ def main():
                   "2. See docs/verified_research_inputs.md for verified inputs and remaining farm-mapping assumptions.",
                   "3. Add/verify external inputs using config/input_contracts.json.",
                   "4. Refine and validate economic equations before behavioural/policy simulation.", ""])
-    (ROOT / "outputs/audit/project_readiness.md").write_text("\n".join(lines), encoding="utf-8")
+    (ROOT / "outputs/checks/project_readiness.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"Readiness report written. Prepared data: {data_path.exists()}; "
           f"Stata validation confirmed: {stata_pass}; {status['estimation_and_policy']}.")
 

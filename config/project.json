@@ -1,5 +1,6 @@
 {
-  "source_panel": "data/raw/NFS_2000_2024_harmonised_nfs_so_h14_v1.0_PANEL.dta",
+  "inputs_folder": "inputs",
+  "source_panel": "inputs/nfs/NFS_2000_2024_harmonised_nfs_so_h14_v1.0_PANEL.dta",
   "year_start": 2000,
   "year_end": 2024,
   "money_base_year": 2024,

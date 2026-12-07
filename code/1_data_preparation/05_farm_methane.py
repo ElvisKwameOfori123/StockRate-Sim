@@ -100,7 +100,7 @@ def main():
         composition_range='unknown calf sex and dairy/beef heifer type; not statistical intervals',
         exposure='unadjusted NFS annual-average counts times inventory factors; compatibility unresolved',
         reconciliation_screen='absolute category sum gap <=1 head; not proof of non-overlap')
-    write_json(ROOT/'outputs/audit/bovine_methane_proxy_audit.json',audit)
+    write_json(ROOT/'outputs/checks/bovine_methane_proxy_audit.json',audit)
     print(audit)
 
 

@@ -1,14 +1,13 @@
 """Leisure and capital extension of the Step 4 behaviour model (income-leisure framework).
 
 Leisure: hours at each alternative = own t-1 hours x exp(theta k), theta from the
-within-farm hours equation (14_hours_equation.do). dhrs = change in hours per
+within-farm hours equation (code/2_regressions/06_hours_equation.do). dhrs = change in hours per
 inherited LU, in 100 hours. Capital: buildings + machinery replacement value per
 inherited LU at t-1 (log, standardised within system) shifts the contraction and
 expansion frictions; it is not a preference for capital. Files stay private.
 """
 import sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'.runtime'))
 import numpy as np
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # code/: common.py, policy_engine.py

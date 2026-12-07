@@ -60,7 +60,7 @@ def main():
     pd.testing.assert_frame_equal(original,d[original.columns])
     d.to_stata(ROOT/'data/processed/nfs_estimator_comparison_v0_8.dta',write_index=False,version=118,variable_labels=labels)
     assert sha256(source)==before
-    write_json(ROOT/'outputs/audit/estimator_comparison_inputs.json',dict(source_unchanged=True,input_sha256=before,
+    write_json(ROOT/'outputs/checks/estimator_comparison_inputs.json',dict(source_unchanged=True,input_sha256=before,
         level_rows=int(d.cmp_sample.sum()),fd_rows=int(pair.sum()),years=[2000,2024],
         means='exact common estimation sample; nonlinear terms averaged separately; year means included',
         retrospective_means_not_forecast_inputs=True))

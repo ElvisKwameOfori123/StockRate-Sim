@@ -2,7 +2,6 @@
 import sys,json,hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'.runtime'))
 import pandas as pd
 import numpy as np
 import matplotlib
@@ -72,5 +71,5 @@ axes[0].legend(fontsize=8);fig.savefig(OUT/'annual_medians.png',dpi=180);fig.sav
 keep=['farm_id','year','farm_system_h','econ_ln_output','econ_ln_cost','econ_ln_sr','econ_ln_sr2','econ_ln_pasture','econ_asinh_other','s1_lna','s1_cap','s1_feed','s1_fert','s1_a','s1_b','s1_c','soil_group3']
 target=ROOT/'data/processed/nfs_stage1_review.dta';d[keep].to_stata(target,write_index=False,version=118)
 assert digest(src)==before
-(OUT/'preparation_audit.json').write_text(json.dumps({'source_sha256':before,'source_unchanged':True,'rows_retained':len(d),'trimming':'None. Negative FFI retained; log AWU requires positive input; missing controls not filled.','scope':'Distributions and first-stage regressions only; no alternative, behavioural or policy outputs replaced.'},indent=2))
+(ROOT/'outputs/checks/regression_sample_audit.json').write_text(json.dumps({'source_sha256':before,'source_unchanged':True,'rows_retained':len(d),'trimming':'None. Negative FFI retained; log AWU requires positive input; missing controls not filled.','scope':'Distributions and first-stage regressions only; no alternative, behavioural or policy outputs replaced.'},indent=2))
 print(pd.DataFrame(flow).to_string(index=False))

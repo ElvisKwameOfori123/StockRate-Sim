@@ -5,7 +5,7 @@
 * estimators (suest). The classical statistic, which assumes an efficient full-set estimator, is kept for
 * audit only: observations repeat within farms and the covariance difference need not be positive definite.
 * Selected specifications as adopted in 06_main_model_selection (dairy: hours; cattle: capital interactions).
-version 19
+version `=min(19, c(stata_version))'  // Stata 16 or newer; runs as Stata 19 where available
 clear all
 set more off
 capture log close _all

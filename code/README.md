@@ -7,17 +7,17 @@
 | Script | Does |
 |---|---|
 | 01_prepare_panel.py | Read the NFS panel (read only), rename variables (config/variable_crosswalk.csv), attach the CSO CPI |
-| 03_farm_accounts.py | Farm accounts and observed year-to-year herd adjustment |
-| 04_model_foundation.py | Accounts, livestock inventory and modelling inputs per farm-year |
-| 05_methane_annex_mapping.py | Map NFS livestock categories to the national inventory annex |
-| 06_farm_methane.py | Farm bovine methane from inventory factors |
-| 07_methane_factor_tables.py | Parse and check the annex emission-factor tables |
-| 08_fetch_official_sources.py | Download and cache public CSO and EPA sources |
-| 09_prices_and_cpi.py | CSO CPI and agricultural price indices 2000–2024 (milk, cattle) |
-| 10_official_methane_factors.py | Full-precision official factors; reproduce national cattle methane |
-| 11_methane_basis.py | Check EPA tables behind the methane basis |
-| 12_economic_variables.py | Real 2024 EUR output, costs, income, hours and capital per farm-year |
-| 13_regression_sample.py | Regression sample and distributions |
+| 02_farm_accounts.py | Farm accounts and observed year-to-year herd adjustment |
+| 03_model_foundation.py | Accounts, livestock inventory and modelling inputs per farm-year |
+| 04_methane_annex_mapping.py | Map NFS livestock categories to the national inventory annex |
+| 05_farm_methane.py | Farm bovine methane from inventory factors |
+| 06_methane_factor_tables.py | Parse and check the annex emission-factor tables |
+| 07_fetch_official_sources.py | Download and cache public CSO and EPA sources |
+| 08_prices_and_cpi.py | CSO CPI and agricultural price indices 2000–2024 (milk, cattle) |
+| 09_official_methane_factors.py | Full-precision official factors; reproduce national cattle methane |
+| 10_methane_basis.py | Check EPA tables behind the methane basis |
+| 11_economic_variables.py | Real 2024 EUR output, costs, income, hours and capital per farm-year |
+| 12_regression_sample.py | Regression sample and distributions |
 | checks/ | Independent Stata re-computations and reports for the steps above (run `checks/run_stata_checks.do` on demand) |
 
 ## 2. Regressions (`2_regressions`)

@@ -6,12 +6,13 @@ enter lagged price information. Cached snapshots make runs reproducible offline.
 """
 import itertools
 import json
+import shutil
 import numpy as np
 import pandas as pd
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # code/: common.py
-from common import ROOT, CONFIG, initialise, read_cube, sha256, write_json
+from common import ROOT, INPUTS, CONFIG, initialise, read_cube, sha256, write_json
 
 SERIES={'agri_output':'01','animal_output':'012','milk':'01221','cattle':'01211',
         'cattle_excalves':'012111','calves':'012112','agri_input':'02','feed':'026',
@@ -26,7 +27,7 @@ def main():
     c=c.loc[c.year.between(2000,2024),['year','value']].rename(columns={'value':'cpi_cso_dec2016_100'})
     assert len(c)==25 and c.year.is_unique and c.cpi_cso_dec2016_100.gt(0).all()
     c['cpi_cso_factor_2024']=c.loc[c.year.eq(2024),'cpi_cso_dec2016_100'].item()/c.cpi_cso_dec2016_100
-    # The CPI is CSO CPA01 throughout; outputs/audit/cpi_official_verification.csv records that it equals
+    # The CPI is CSO CPA01 throughout; config/official_tables/cpi_official_verification.csv records that it equals
     # the inherited IFT BioSim CPI in every year (difference 0), so that comparison is not repeated.
     cubes={}; metadata=[]; raw_rows=[]
     for code in ['AHA02','AHA03','AHA04','AHA05']:
@@ -40,7 +41,7 @@ def main():
                             for r in part.itertuples())
         metadata.append(dict(source_id=code,updated=meta['updated'],
             unit=next(iter(meta['dimension']['STATISTIC']['category']['unit'].values()))['label'],
-            sha256=sha256(ROOT/'data/external/official_downloads'/f'{code}.json'),
+            sha256=sha256(INPUTS/'cso/pxstat'/code/f'{code}.json'),
             url=f'https://data.cso.ie/table/{code}'))
     # New vintages take over in their base year; old vintages back-linked at that year.
     links=[]; long=[]; overlap=[]
@@ -74,11 +75,11 @@ def main():
     for x in links:
         assert abs(x['older_anchor']*x['older_multiplier']-x['newer_anchor']*x['newer_multiplier'])<1e-8
     prices.to_csv(ROOT/'data/external/annual_prices_cso_linked_long.csv',index=False)
-    pd.DataFrame(links).to_csv(ROOT/'outputs/audit/price_link_factors.csv',index=False)
-    pd.DataFrame(overlap).to_csv(ROOT/'outputs/audit/price_vintage_overlap_differences.csv',index=False)
+    pd.DataFrame(links).to_csv(ROOT/'outputs/checks/price_link_factors.csv',index=False)
+    pd.DataFrame(overlap).to_csv(ROOT/'outputs/checks/price_vintage_overlap_differences.csv',index=False)
     annual=prices.pivot(index='year',columns='series_id',values='value').add_prefix('pidx_').reset_index()
     annual=annual.merge(c,on='year',validate='one_to_one').sort_values('year')
-    # outputs/audit/inherited_prices_cso_comparison.csv (kept) compares these series with the inherited
+    # outputs/checks/inherited_prices_cso_comparison.csv (kept) compares these series with the inherited
     # IFT BioSim 2000-2017 register, which is no longer an input.
     for name in SERIES:
         # Build on complete annual calendar, before farm merge, including entrants.
@@ -116,10 +117,14 @@ def main():
     d.to_stata(ROOT/'data/processed/nfs_verified_prices_v0_5.dta',write_index=False,
         version=118,variable_labels=labels,data_label='NFS + official verified CPI and explicit CSO-linked price indices')
     assert sha256(source)==before
-    pd.DataFrame(proxy_notes).to_csv(ROOT/'outputs/audit/constant_price_proxy_definitions.csv',index=False)
-    write_json(ROOT/'outputs/audit/official_prices_audit.json',dict(
+    pd.DataFrame(proxy_notes).to_csv(ROOT/'outputs/checks/constant_price_proxy_definitions.csv',index=False)
+    # Recorded check (config/official_tables): CSO CPA01 equals the inherited IFT BioSim CPI in every year.
+    cpi_check=pd.read_csv(ROOT/'config/official_tables/cpi_official_verification.csv')
+    pd.testing.assert_series_equal(cpi_check.cpi_cso_dec2016_100,c.cpi_cso_dec2016_100.reset_index(drop=True),check_names=False)
+    shutil.copyfile(ROOT/'config/official_tables/cpi_official_verification.csv',ROOT/'outputs/checks/cpi_official_verification.csv')
+    write_json(ROOT/'outputs/checks/official_prices_audit.json',dict(
         rows=len(d),years=25,agricultural_series=len(SERIES),price_values=len(prices),cpi_years_verified=25,
-        max_cpi_index_difference=float(pd.read_csv(ROOT/'outputs/audit/cpi_official_verification.csv').index_difference.abs().max()),
+        max_cpi_index_difference=float(cpi_check.index_difference.abs().max()),
         existing_real_euro_columns_checked=n_real,source_unchanged=True,input_sha256=before,
         sources=metadata,cpi_source_updated=cm['updated'],
         price_status='official-source values, explicit analyst linking across base vintages',

@@ -12,7 +12,7 @@ import pandas as pd
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # code/: common.py
-from common import CONFIG, ROOT, initialise, read_cube, sha256, write_json
+from common import CONFIG, ROOT, INPUTS, initialise, read_cube, sha256, write_json
 
 
 def main():
@@ -69,8 +69,8 @@ def main():
     pd.testing.assert_frame_equal(raw, df.rename(columns={v: k for k, v in rename.items()}))
 
     # CSO CPA01 consumer price index (Dec 2016 = 100), all items; equal to the inherited IFT BioSim CPI in
-    # every year (outputs/audit/cpi_official_verification.csv).
-    cpi_file = ROOT / "data/external/official_downloads/CPA01.json"
+    # every year (config/official_tables/cpi_official_verification.csv).
+    cpi_file = INPUTS / "cso/pxstat/CPA01/CPA01.json"
     cpi, _ = read_cube("CPA01")
     cpi = cpi.loc[cpi.STATISTIC.eq("CPA01C01") & cpi.C01779V03424.eq("-")].copy()
     cpi["year"] = cpi["TLIST(A1)"].astype(int)
@@ -95,7 +95,7 @@ def main():
     for name, target in money:
         assert df[name].isna().equals(df[target].isna())
     pd.DataFrame(money, columns=["nominal_variable", "real2024_variable"]).to_csv(
-        ROOT / "outputs/audit/monetary_crosswalk.csv", index=False)
+        ROOT / "outputs/checks/monetary_crosswalk.csv", index=False)
 
     # These are eligibility flags, not final estimation samples.
     df["eligible_livestock"] = df.farm_system_h.isin(["SO1", "SO2A", "SO2B"]).astype("int8")
@@ -119,12 +119,12 @@ def main():
     core = ["uaa_ha", "pasture_ha", "lu_dairy", "lu_cattle", "livestock_output_eur",
             "farm_direct_cost_eur", "ffi_eur", "labour_days", "survey_weight"]
     missing = df.groupby("year")[core].agg(lambda x: x.isna().mean())
-    missing.to_csv(ROOT / "outputs/audit/missing_share_by_year.csv")
+    missing.to_csv(ROOT / "outputs/checks/missing_share_by_year.csv")
     counts = df.groupby(["year", "farm_system_h"], dropna=False).agg(
         records=("farm_id", "size"), candidate_records=("sample_candidate", "sum"),
         survey_weight_sum=("survey_weight", "sum"))
-    counts.to_csv(ROOT / "outputs/audit/year_system_counts.csv")
-    crosswalk.to_csv(ROOT / "outputs/audit/variable_crosswalk.csv", index=False)
+    counts.to_csv(ROOT / "outputs/checks/year_system_counts.csv")
+    crosswalk.to_csv(ROOT / "outputs/checks/variable_crosswalk.csv", index=False)
     pd.DataFrame(rows).to_csv(ROOT / "config/variable_crosswalk.csv", index=False)
 
     labels = {r.analysis_name: str(r.label or r.original_name)[:80] for r in crosswalk.itertuples()}
@@ -164,7 +164,7 @@ def main():
                          "Verify methane factors before calculating emissions",
                          "Select and validate behavioural models"],
              "output": str(target)}
-    write_json(ROOT / "outputs/audit/preparation_audit.json", audit)
+    write_json(ROOT / "outputs/checks/preparation_audit.json", audit)
     print(f"Prepared {len(df):,} farm-years; {df.farm_id.nunique():,} farms; "
           f"{len(money)} real-euro copies. Source unchanged. Not estimation-ready.")
 

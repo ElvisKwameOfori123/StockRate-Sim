@@ -1,7 +1,6 @@
 """Paper tables (markdown + CSV) from aggregate Stage 1, Step 4 and Step 5 outputs, written to outputs/tables_v2/."""
 import sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'.runtime'))
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # code/: common.py, policy_engine.py
 from common import ROOT

@@ -15,8 +15,8 @@ from common import ROOT, sha256, write_json
 
 def main():
     sources = {
-        'enteric': ROOT / 'data/external/official_downloads/IIR2026_annex_enteric_CH4_factors.txt',
-        'manure': ROOT / 'data/external/official_downloads/IIR2026_annex_manure_CH4_factors.txt'}
+        'enteric': ROOT / 'config/official_tables/IIR2026_annex_enteric_CH4_factors.txt',
+        'manure': ROOT / 'config/official_tables/IIR2026_annex_manure_CH4_factors.txt'}
     config = json.loads((ROOT/'config/methane_factors_2026_supplied.json').read_text())
     direct = {'dairy cows':'dairy_cow', 'beef cows (suckler cows)':'suckler_cow',
               'beef cows(suckler cows)':'suckler_cow', 'dairy heifers':'dairy_incalf',
@@ -66,9 +66,9 @@ def main():
     c = pd.DataFrame(checks)
     assert len(c) == 550 and not c.duplicated(['component','category','year']).any()
     np.testing.assert_allclose(c.chapter_table_value,c.annex_paste_value,rtol=0,atol=1e-10)
-    c.to_csv(ROOT/'outputs/audit/factor_table_crosscheck.csv',index=False)
+    c.to_csv(ROOT/'outputs/checks/factor_table_crosscheck.csv',index=False)
     pd.DataFrame(catalogue).to_csv(ROOT/'data/external/annex33_factor_catalogue.csv',index=False)
-    write_json(ROOT/'outputs/audit/factor_table_crosscheck.json',dict(
+    write_json(ROOT/'outputs/checks/factor_table_crosscheck.json',dict(
         checked_values=len(c),max_absolute_difference=float(c.difference.abs().max()),
         source_files={k:{'path':str(v),'sha256':sha256(v)} for k,v in sources.items()},
         status='all bovine coefficients agree between supplied chapter and annex tables',

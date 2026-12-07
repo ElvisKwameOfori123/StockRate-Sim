@@ -42,7 +42,7 @@ Keep land and system fixed in the policy experiments. Compute income changes aro
 - Latest dataset: `data/processed/nfs_research_inputs_v0_6.dta` (all 25,448 rows retained).
 - Verified annual prices: `data/external/annual_prices_cso_linked_2000_2024.csv`.
 - Official full-precision factors: `data/external/methane_factors_2026_official_precision.csv`.
-- National reconstruction: `outputs/audit/national_inventory_reconstruction.csv`.
+- National reconstruction: `outputs/checks/national_inventory_reconstruction.csv`.
 - Farm composition assumptions: `data/external/epa_national_composition_assumptions.csv`.
 - Method decisions: `config/emissions_method_decisions.json`.
 - Source snapshots and hashes: `data/external/official_downloads/source_manifest.json`.

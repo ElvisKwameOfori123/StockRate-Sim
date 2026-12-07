@@ -2,7 +2,7 @@
 * base = main model A; L = + hours change; LI = + hours and income x hours
 * (income-leisure interaction, as in the supervisor's labour-supply framework);
 * C = capital shifts frictions; LC = hours + capital. Farm-clustered SEs.
-version 19
+version `=min(19, c(stata_version))'  // Stata 16 or newer; runs as Stata 19 where available
 clear all
 set more off
 capture log close _all

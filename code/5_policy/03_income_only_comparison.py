@@ -8,7 +8,6 @@ import importlib.util
 import json
 import sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'.runtime'))
 import numpy as np
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # code/: common.py, policy_engine.py
@@ -36,7 +35,7 @@ def main():
     ext_rows=rob.headline(Engine(base,beh,econ),'leisure/capital extension')
     out=pd.DataFrame(main_rows+ext_rows)
     out.to_csv(ROOT/'outputs/robustness_v1/policy_extension_2030.csv',index=False)
-    write_json(ROOT/'outputs/robustness_v1/policy_extension_audit.json',dict(adopted=adopted,coefficients=beh,
+    write_json(ROOT/'outputs/checks/policy_extension_audit.json',dict(adopted=adopted,coefficients=beh,
         hours_imputed_farms=int(base.hours_imputed.sum()),capital_index_missing_set_to_mean=int(base.capz.eq(0).sum())))
     print(out[['label','instrument','price_2030','lu_vs_bau_pct','ch4_vs_bau_pct','destocking_loss_per_farm','grandfathered_change_pct',
                'lu_vs_bau_pct_SO1','lu_vs_bau_pct_SO2A','lu_vs_bau_pct_SO2B']].round(2).to_string(index=False))

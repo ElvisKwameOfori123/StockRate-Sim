@@ -9,12 +9,12 @@ import pandas as pd
 from openpyxl import load_workbook
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # code/: common.py
-from common import ROOT, initialise, sha256, write_json
+from common import ROOT, INPUTS, initialise, sha256, write_json
 
 
 def main():
     initialise()
-    p = ROOT / 'data/external/official_downloads/Annex-E-IE-IIR-2026.xlsx'
+    p = INPUTS / 'epa/iir_2026/Annex-E-IE-IIR-2026.xlsx'
     before = sha256(p)
     w = load_workbook(p, read_only=True, data_only=True)
     sheets, hits, populations = [], [], []
@@ -40,7 +40,7 @@ def main():
                 population_thousand_heads=cell.value if numeric else None,
                 source_missing_code='' if numeric else str(cell.value),
                 sheet=s.title, cell=cell.coordinate, source_sha256=before))
-    pd.DataFrame(sheets).to_csv(ROOT/'outputs/audit/annex_e_sheet_inventory.csv', index=False)
+    pd.DataFrame(sheets).to_csv(ROOT/'outputs/checks/annex_e_sheet_inventory.csv', index=False)
     pd.DataFrame(populations).to_csv(ROOT/'data/external/iir2026_livestock_population_2000_2024.csv', index=False)
     mapping = [
         ('dairy_cows_n', 'Dairy cows', 'A5', 'direct_category_candidate', 'Verify annual average heads and cow-factor exposure basis'),
@@ -69,7 +69,7 @@ def main():
         sheets=len(sheets), methane_text_hits=hits, population_records=len(populations),
         years=[2000,2024], role='IIR air-pollutant context and activity data; not approved CH4 factors',
         methane_factors_imported=0, farm_methane_estimated=False)
-    write_json(ROOT/'outputs/audit/annex_e_review.json',audit)
+    write_json(ROOT/'outputs/checks/annex_e_review.json',audit)
     w.close()
     print(f'Reviewed {len(sheets)} sheets; {len(hits)} methane/CH4/enteric text hits. '
           f'Extracted {len(populations)} national category-year context records; no farm methane calculated.')

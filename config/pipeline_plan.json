@@ -11,7 +11,7 @@
       "id": "B",
       "name": "Inherited price inventory",
       "status": "executed_incomplete_prices_documented",
-      "module": "code/1_data_preparation/02_inventory_prices.py"
+      "module": "code/1_data_preparation/08_prices_and_cpi.py (the separate inventory script was retired)"
     },
     {
       "id": "C",
@@ -23,19 +23,19 @@
       "id": "D",
       "name": "Accounting and analysis samples",
       "status": "executed_additive_foundation_python_native_crosschecks_passed",
-      "module": "code/1_data_preparation/04_model_foundation.py"
+      "module": "code/1_data_preparation/03_model_foundation.py"
     },
     {
       "id": "E",
       "name": "Verified full-period prices",
       "status": "executed_cso_cpi_verified_11_analyst_linked_official_indices_2000_2024_native_checks",
-      "module": "code/1_data_preparation/09_prices_and_cpi.py"
+      "module": "code/1_data_preparation/08_prices_and_cpi.py"
     },
     {
       "id": "F",
       "name": "Animal-based methane accounting",
       "status": "executed_official_precision_50_national_totals_reproduced_conditional_farm_composition_scenarios",
-      "module": "code/1_data_preparation/11_methane_basis.py"
+      "module": "code/1_data_preparation/10_methane_basis.py"
     },
     {
       "id": "G",

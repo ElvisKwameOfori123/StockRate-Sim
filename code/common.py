@@ -8,12 +8,26 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "config/project.json").read_text(encoding="utf-8"))
 if (ROOT / "config/local.json").exists():
     CONFIG.update(json.loads((ROOT / "config/local.json").read_text(encoding="utf-8")))
+# Every file the model reads but does not make (NFS panel, CSO and EPA sources) sits under INPUTS.
+INPUTS = ROOT / CONFIG.get("inputs_folder", "inputs")   # an absolute path in config/local.json wins
+
+
+# Every folder the model writes to. Made on import, so any script can run on a fresh copy
+# whatever stage first writes to a folder.
+OUTPUT_FOLDERS = (
+    "data/interim", "data/processed", "data/external/official_downloads",
+    "data/processed/choice_set_v1", "data/processed/behaviour_v1", "data/processed/policy_v2",
+    "outputs/checks", "outputs/stage1_review", "outputs/models", "outputs/tables", "outputs/figures",
+    "outputs/choice_set_v1", "outputs/behaviour_v1", "outputs/policy_v2", "outputs/robustness_v1",
+    "outputs/tables_v2", "outputs/figures_v2", "logs/python", "logs/stata")
 
 
 def initialise():
-    for folder in ("data/interim", "data/processed", "data/external", "outputs/audit",
-                   "outputs/tables", "outputs/figures", "logs/python", "logs/stata"):
+    for folder in OUTPUT_FOLDERS:
         (ROOT / folder).mkdir(parents=True, exist_ok=True)
+
+
+initialise()
 
 
 def sha256(path):
@@ -30,9 +44,9 @@ def write_json(path, value):
 
 
 def read_cube(code):
-    """A CSO PxStat JSON-stat cube from data/external/official_downloads as a long table."""
+    """A CSO PxStat JSON-stat cube from inputs/cso/pxstat as a long table."""
     import pandas as pd
-    path = ROOT / "data/external/official_downloads" / f"{code}.json"
+    path = INPUTS / "cso/pxstat" / code / f"{code}.json"
     j = json.loads(path.read_text(encoding="utf-8-sig"))
     assert j["extension"]["official"] is True
     dims = j["id"]; keys = []

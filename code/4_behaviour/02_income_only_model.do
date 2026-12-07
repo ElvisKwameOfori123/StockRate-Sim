@@ -2,7 +2,7 @@
 * Income = FFI change per inherited LU (EUR 100); asymmetric squared frictions;
 * fixed hurdles beyond +/-5%; A = year-specific k terms, B = k with linear trend.
 * Systems are estimated separately; standard errors clustered by farm.
-version 19
+version `=min(19, c(stata_version))'  // Stata 16 or newer; runs as Stata 19 where available
 clear all
 set more off
 capture log close _all

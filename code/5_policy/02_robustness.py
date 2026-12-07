@@ -11,7 +11,6 @@ import importlib.util
 import json
 import sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'.runtime'))
 import numpy as np
 import pandas as pd
 from scipy.optimize import brentq

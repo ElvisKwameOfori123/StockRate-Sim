@@ -7,7 +7,6 @@ squared proportional herd changes, split by direction, plus fixed hurdles beyond
 import json
 import sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'.runtime'))
 import numpy as np
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # code/: common.py, policy_engine.py
@@ -48,7 +47,7 @@ def main():
             rows.append(dict(variant=v,farm_system_h=s,sample=flag,cases=g.case_id.nunique()))
     out=ROOT/'outputs/behaviour_v1';out.mkdir(parents=True,exist_ok=True)
     pd.DataFrame(rows).to_csv(out/'estimation_samples.csv',index=False)
-    write_json(out/'preparation_audit.json',dict(version=CFG['version'],choice_set_sha256=hashes,
+    write_json(ROOT/'outputs/checks/behaviour_data_audit.json',dict(version=CFG['version'],choice_set_sha256=hashes,
         income_unit=CFG['income_unit'],hurdle_threshold=CFG['hurdle_threshold']))
     print(pd.DataFrame(rows).pivot_table(index=['variant','farm_system_h'],columns='sample',values='cases').to_string())
 

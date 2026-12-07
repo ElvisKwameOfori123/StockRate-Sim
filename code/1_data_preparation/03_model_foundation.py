@@ -117,7 +117,7 @@ def main():
             thresholds.append({'farm_system': system, 'variable': col, 'training_n': part[col].count(),
                 'p005': part[col].quantile(.005), 'p995': part[col].quantile(.995),
                 'action': 'diagnostic_only_no_deletion'})
-    pd.DataFrame(thresholds).to_csv(ROOT/'outputs/audit/training_only_ranges.csv', index=False)
+    pd.DataFrame(thresholds).to_csv(ROOT/'outputs/checks/training_only_ranges.csv', index=False)
     # Explicit, nested sample flow, keeping record and pair units separate.
     stages = ['sample_activity', 'sample_fdn_strict', 'sample_fdn_econ', 'sample_fdn_controls',
               'pair_fdn_econ', 'pair_fdn_observed', 'fdn_train_observed', 'fdn_holdout_observed',
@@ -135,7 +135,7 @@ def main():
             raw_within_1head=float(g.cattle_inventory_raw_gap.dropna().abs().le(1.000001).mean()),
             reconstructed_within_1head=float(g.cattle_inventory_h_gap.dropna().abs().le(1.000001).mean()),
             reconstructed_abs_p95=float(g.cattle_inventory_h_gap.abs().quantile(.95))))
-    pd.DataFrame(physical).to_csv(ROOT/'outputs/audit/cattle_release_reconciliation.csv', index=False)
+    pd.DataFrame(physical).to_csv(ROOT/'outputs/checks/cattle_release_reconciliation.csv', index=False)
     coverage = []
     for year, g in d.loc[d.sample_activity.eq(1)].groupby('year'):
         for col in ['holder_age_h', 'soil_group3', 'awu_total', 'labour_days',
@@ -144,7 +144,7 @@ def main():
             coverage.append(dict(year=int(year), variable=col, n=len(g),
                 observed=int(g[col].notna().sum()), missing=int(g[col].isna().sum()),
                 zero=int(g[col].eq(0).sum()), negative=int(g[col].lt(0).sum())))
-    pd.DataFrame(coverage).to_csv(ROOT/'outputs/audit/foundation_variable_coverage.csv', index=False)
+    pd.DataFrame(coverage).to_csv(ROOT/'outputs/checks/foundation_variable_coverage.csv', index=False)
     pd.testing.assert_frame_equal(original, d[original.columns])
     assert d.loc[~adjacent, ['l1_'+c for c in lagcols]].isna().all().all()
     assert d.fdn_train_observed.add(d.fdn_holdout_observed).equals(d.pair_fdn_observed)
@@ -165,7 +165,7 @@ def main():
         'heldout_new_farm_pairs': int((d.fdn_holdout_observed.eq(1) & ~seen).sum()),
         'cost_alt_identity_max_abs_eur': float(d.acct_totalcost_alt_gap.abs().max()),
         'models_fitted': 0, 'methane_calculated': False, 'status': 'foundation_only'}
-    write_json(ROOT/'outputs/audit/foundation_audit.json', audit)
+    write_json(ROOT/'outputs/checks/foundation_audit.json', audit)
     print(audit)
 
 

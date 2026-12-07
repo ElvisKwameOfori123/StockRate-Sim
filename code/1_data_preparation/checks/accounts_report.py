@@ -41,12 +41,12 @@ def main():
         other = {"share_sr_contract": "sr_contract", "share_sr_stable": "sr_stable",
                  "share_sr_expand": "sr_expand", "share_destock_1lu": "destock_1lu"}[col]
         np.testing.assert_allclose(jp[col], jp[other], rtol=1e-6, atol=1e-8)
-    audit = json.loads((ROOT / "outputs/audit/accounts_adjustment_audit.json").read_text())
+    audit = json.loads((ROOT / "outputs/checks/accounts_adjustment_audit.json").read_text())
     d = pd.read_stata(data_file, convert_categoricals=False)
     g = d.loc[d.pair_same_system.eq(1)]
     falling = g.loc[g.sr_contract.eq(1)]
     no_lu_fall = falling.delta_bovine_lu.ge(0).mean()
-    identity = pd.read_csv(ROOT / "outputs/audit/accounting_identity_checks.csv")
+    identity = pd.read_csv(ROOT / "outputs/checks/accounting_identity_checks.csv")
     identity = identity.loc[identity.period.eq("all")]
     result = {"native_panel_validation_passed": True, "native_accounts_validation_passed": True,
         "python_stata_benchmark_groups_matched": len(joined),
@@ -55,7 +55,7 @@ def main():
         "share_intensity_declines_without_lu_decline": float(no_lu_fall),
         "eligible_2024_farms": int((d.sample_activity.eq(1) & d.year.eq(2024)).sum()),
         "estimated_models": 0, "policy_simulations": 0, "emissions_estimated": False}
-    write_json(ROOT / "outputs/audit/independent_crosscheck.json", result)
+    write_json(ROOT / "outputs/checks/independent_crosscheck.json", result)
     names = {"SO1": "Dairy", "SO2A": "Cattle rearing", "SO2B": "Cattle other"}
     lines = ["# Verified v0.2 accounting results", "", "Run date: 29 October 2026.", "",
         "For the newer v0.3 foundation and v0.4 provisional methane proxy, see [model_foundation_status.md](model_foundation_status.md).", "",
