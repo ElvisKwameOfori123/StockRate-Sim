@@ -42,16 +42,20 @@ This model is one of my strategic foresight models for Irish agriculture, each a
 
 ## Run it
 
-Requires the NFS panel (see `docs/DATA_REQUIREMENTS.md`), Python 3.12 with `requirements.txt`, and Stata 19. From PowerShell in the project root:
+Requires the input files in `inputs/` (the confidential NFS panel and public CSO and EPA sources; see `docs/DATA_REQUIREMENTS.md`), Python 3.12 with `requirements.txt`, and Stata 16 or newer. From PowerShell in the project root:
 
 ```powershell
 .\run_all.ps1                          # all six stages
 .\run_all.ps1 -From behaviour          # stages 4-6 (earlier outputs must exist)
 .\run_all.ps1 -From data -To data      # data preparation only
 .\run_all.ps1 -Draws 0                 # skip the ~2 h parameter draws
+.\run_all.ps1 -Engine stata            # stages 2-6 with the Stata versions in code_stata/
+.\run_all.ps1 -Engine stata -From regressions   # Stata only, from prepared data (no Python)
 ```
 
-Logs go to `logs/python/` and `logs/stata/`. Model settings: `config/choice_set_v1.json`, `config/behaviour_v1.json`, `config/policy_v2.json`; data paths: `config/project.json` (or an ignored `config/local.json`).
+The Stata-only run can also be started by double-clicking `RUN_STATA.bat`, or inside Stata with `do run_all_stata.do`. Stage 1 and the figures stay in Python.
+
+Logs go to `logs/python/` and `logs/stata/`. Model settings: `config/choice_set_v1.json`, `config/behaviour_v1.json`, `config/policy_v2.json`; input locations: `config/project.json` (or an ignored `config/local.json`).
 
 ## Layout
 
@@ -61,11 +65,14 @@ code/1_ ... code/6_              scripts, numbered in run order
 code/1_data_preparation/checks   independent Stata/Python checks of the prepared data (run on demand)
 code/common.py                   shared paths and settings
 code/policy_engine.py            policy simulation engine used by stages 5 and 6
+code/tools/extract_nfs_subset.do keeps only the NFS variables the model uses
+code_stata/                      Stata version of every Python step of stages 2-6, same outputs (see code_stata/README.md)
+RUN_STATA.bat, run_all_stata.do  start the Stata-only run
 config/                          data paths, variable registers and model settings
 docs/                            data requirements, prices and deflators, methane mapping, variable definitions
 ```
 
-`data/`, `outputs/` and `logs/` are created locally when the model runs and are not part of the repository.
+`data/`, `outputs/` and `logs/` are created locally when the model runs. They, and `inputs/`, are not part of the repository.
 
 ## Data
 
