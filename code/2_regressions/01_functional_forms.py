@@ -126,7 +126,7 @@ def main():
         yearly.append(dict(zip(['year','farm_system_h','target','form'],key),**metric(g,'predicted')))
     pd.DataFrame(yearly).to_csv(ROOT/'outputs/tables/economic_test_metrics_by_year.csv',index=False)
     assert sha256(source)==before
-    write_json(ROOT/'outputs/audit/economic_fit_audit.json',dict(input_sha256=before,source_unchanged=True,
+    write_json(ROOT/'outputs/checks/economic_fit_audit.json',dict(input_sha256=before,source_unchanged=True,
         fitted_models=len(models),primary_period=[2000,2024],validation_fit_period=[2014,2021],development_end=2019,selection_years=[2020,2021],
         final_training_end=2021,test_years=[2022,2024],test_used_for_selection=False,
         model='system-specific farm fixed effects, year effects, SR and area/portfolio controls',

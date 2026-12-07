@@ -32,14 +32,14 @@ def main():
         for bound in ['lo','hi']:
             np.testing.assert_allclose(joined[f'{component}_{bound}_kg_mean'],
                 joined[f'ch4p_{component}_{bound}_kg'],rtol=1e-6,atol=1e-5)
-    a=json.loads((ROOT/'outputs/audit/foundation_audit.json').read_text())
-    m=json.loads((ROOT/'outputs/audit/bovine_methane_proxy_audit.json').read_text())
-    factor=json.loads((ROOT/'outputs/audit/factor_table_crosscheck.json').read_text())
+    a=json.loads((ROOT/'outputs/checks/foundation_audit.json').read_text())
+    m=json.loads((ROOT/'outputs/checks/bovine_methane_proxy_audit.json').read_text())
+    factor=json.loads((ROOT/'outputs/checks/factor_table_crosscheck.json').read_text())
     result=dict(foundation_count_groups=nchecked,methane_year_system_groups=len(joined),
         factor_values_crosschecked=factor['checked_values'],native_foundation_passed=True,
         native_methane_arithmetic_passed=True,validated_farm_emissions=False,
         behavioural_models_estimated=0,policy_simulations=0)
-    write_json(ROOT/'outputs/audit/foundation_independent_crosscheck.json',result)
+    write_json(ROOT/'outputs/checks/foundation_independent_crosscheck.json',result)
     lines=['# Model foundation and methane preparation: current status','',
         'For the newer v0.6 verified prices and inventory reconstruction, see [verified_research_inputs.md](verified_research_inputs.md). This note records the earlier v0.3/v0.4 stages.','',
         'Updated 29 October 2026. All figures below describe executed work, not proposed model results.','',
@@ -87,7 +87,7 @@ def main():
         '- Derived definitions: `config/foundation_variable_register.csv`.',
         '- Animal mapping: `config/methane_category_mapping.csv`.',
         '- Factor catalogue: `data/external/methane_factors_2026_transcribed.csv`.',
-        '- Detailed checks: `outputs/audit/`; aggregate tables: `outputs/tables/`.',
+        '- Detailed checks: `outputs/checks/`; aggregate tables: `outputs/tables/`.',
         '- Run `run_all.ps1 -From data -To data`, then in Stata `do code/1_data_preparation/checks/run_stata_checks.do`, then the reports in `code/1_data_preparation/checks/`.',
         '- Stata `do` commands belong inside Stata; the PowerShell launcher runs all available native checks.',''])
     (ROOT/'docs/model_foundation_status.md').write_text('\n'.join(lines),encoding='utf-8')

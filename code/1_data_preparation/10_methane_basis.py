@@ -12,7 +12,7 @@ from pypdf import PdfReader
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # code/: common.py
-from common import ROOT, sha256, write_json
+from common import ROOT, INPUTS, sha256, write_json
 
 NAMES={'Dairy cows':'dairy_cow','Suckler cows':'suckler_cow',
        'Male cattle < 1 year':'male_lt1','Male cattle 1 - 2 years':'male_1_2',
@@ -23,7 +23,7 @@ NAMES={'Dairy cows':'dairy_cow','Suckler cows':'suckler_cow',
 
 
 def main():
-    path=ROOT/'data/external/official_downloads/Ireland-NID-2026.pdf'
+    path=INPUTS/'reports/epa/nid/EPA_2026_NID_Ireland_1990-2024.pdf'
     before=sha256(path)
     pdf=PdfReader(path)
     cfg=json.loads((ROOT/'config/methane_factors_2026_supplied.json').read_text())
@@ -44,8 +44,8 @@ def main():
                     imported_value=expected,difference=value-expected,pdf_page=page,printed_page=page-16))
     checked=pd.DataFrame(checks)
     assert len(checked)==286 and checked.difference.abs().max()<1e-10
-    checked.to_csv(ROOT/'outputs/audit/factors_official_pdf_crosscheck.csv',index=False)
-    replication=json.loads((ROOT/'outputs/audit/official_inventory_replication.json').read_text())
+    checked.to_csv(ROOT/'outputs/checks/factors_official_pdf_crosscheck.csv',index=False)
+    replication=json.loads((ROOT/'outputs/checks/official_inventory_replication.json').read_text())
     assert replication['national_replication_passed']
     official=pd.read_csv(ROOT/'data/external/methane_factors_2026_official_precision.csv')
     assert len(official)==275
@@ -140,7 +140,7 @@ def main():
     mapping['review_note']='See emissions_method_decisions.json; no automatic full-herd approval'
     mapping.to_csv(ROOT/'config/methane_mapping_reviewed.csv',index=False)
     assert sha256(path)==before
-    write_json(ROOT/'outputs/audit/emissions_basis_audit.json',dict(
+    write_json(ROOT/'outputs/checks/emissions_basis_audit.json',dict(
         official_factor_values_checked=len(checked),max_difference=float(checked.difference.abs().max()),
         official_full_precision_values=550,national_replication_checks=50,national_replication_passed=True,
         cow_average_head_basis_supported=True,additional_cow_time_discount_applied=False,

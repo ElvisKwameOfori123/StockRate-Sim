@@ -40,7 +40,7 @@ def main():
                          "share_within_1eur": x.abs().le(1.000001).mean(),
                          "share_within_5eur": x.abs().le(5.000001).mean(),
                          "share_within_100eur": x.abs().le(100.000001).mean()})
-    pd.DataFrame(rows).to_csv(ROOT / "outputs/audit/accounting_identity_checks.csv", index=False)
+    pd.DataFrame(rows).to_csv(ROOT / "outputs/checks/accounting_identity_checks.csv", index=False)
 
     # No ratios are clipped or missing values imputed.
     d["bovine_share_lu"] = d.lu_bovine / d.lu_total.where(d.lu_total.gt(0))
@@ -96,7 +96,7 @@ def main():
 
     quality_cols = [c for c in d if c.startswith("flag_")]
     d.loc[d.sample_candidate.eq(1)].groupby("year")[quality_cols].sum().to_csv(
-        ROOT / "outputs/audit/quality_flag_counts.csv")
+        ROOT / "outputs/checks/quality_flag_counts.csv")
     # Exploratory count reconciliation, not an approved emissions mapping. In-calf
     # heifers/age classes may overlap; retain this explicitly as a candidate sum.
     animal_cols = ["dairy_cows_n", "cattle_cows_n", "heifer_incalf_n", "calf_lt6m_n",
@@ -113,7 +113,7 @@ def main():
             "candidate_head_gap_abs_p95": x.abs().quantile(.95) if len(x) else None,
             "candidate_sum_within_1head_share": x.abs().le(1.000001).mean() if len(x) else None,
             "mapping_status": "candidate_sum_not_approved_for_emissions"})
-    pd.DataFrame(physical).to_csv(ROOT / "outputs/audit/animal_count_reconciliation.csv", index=False)
+    pd.DataFrame(physical).to_csv(ROOT / "outputs/checks/animal_count_reconciliation.csv", index=False)
     summaries = []
     for (year, system), g in d.loc[d.sample_activity.eq(1)].groupby(["year", "farm_system_h"]):
         row = {"year": int(year), "farm_system": system, "n_farm_years": len(g),
@@ -171,7 +171,7 @@ def main():
         "status": "descriptive_accounting_audit_not_policy_estimation",
         "prices": "agricultural indices not yet merged; CPI copies provisional",
         "emissions": "not calculated"}
-    write_json(ROOT / "outputs/audit/accounts_adjustment_audit.json", audit)
+    write_json(ROOT / "outputs/checks/accounts_adjustment_audit.json", audit)
     try:
         import matplotlib
         matplotlib.use("Agg")

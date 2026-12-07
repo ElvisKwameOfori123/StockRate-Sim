@@ -1,6 +1,7 @@
 # GitHub holds code and settings only.
 # Never commit NFS data, farm-level files, results or the manuscript.
 data/
+inputs/
 outputs/
 logs/
 manuscript/

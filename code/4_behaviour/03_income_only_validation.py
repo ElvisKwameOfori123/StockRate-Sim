@@ -8,7 +8,6 @@ approximation to the continuous herd-change density.
 import json
 import sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'.runtime'))
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
@@ -152,7 +151,7 @@ def main():
     pd.DataFrame(val).to_csv(OUT/'validation.csv',index=False)
     pd.DataFrame(summary).to_csv(OUT/'interpretable_summary.csv',index=False)
     r=pd.DataFrame(rep)
-    write_json(OUT/'validation_audit.json',dict(max_coef_diff=float(r.max_abs_coef_diff.max()),
+    write_json(ROOT/'outputs/checks/income_only_validation_audit.json',dict(max_coef_diff=float(r.max_abs_coef_diff.max()),
         max_ll_diff=float((r.python_ll-r.stata_ll).abs().max()),all_converged=bool(r.converged.all())))
     print(r.to_string(index=False))
 

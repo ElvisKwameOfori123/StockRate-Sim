@@ -13,7 +13,7 @@ from openpyxl import load_workbook
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # code/: common.py
-from common import ROOT, sha256, write_json
+from common import ROOT, INPUTS, sha256, write_json
 
 DIRECT={'dairy cows':'dairy_cow','beef cows (suckler cows)':'suckler_cow',
         'beef cows(suckler cows)':'suckler_cow','dairy heifers':'dairy_incalf',
@@ -32,7 +32,7 @@ def yearcols(sheet):
 
 def main():
     folder=ROOT/'data/external/official_downloads'
-    archive=folder/'Annex-3.1-3.5-Ireland-NID-2026.zip'
+    archive=INPUTS/'epa/nid_2026/Annex-3.1-3.5-Ireland-NID-2026.zip'
     with zipfile.ZipFile(archive) as z:
         workbook=load_workbook(io.BytesIO(z.read('Annex 3.3 Ireland NID 2026.xlsx')),read_only=True,data_only=True)
     rows=[]
@@ -60,7 +60,7 @@ def main():
     full['supplied_rounded']=[old[r.pathway][r.category][r.year-2000] for r in full.itertuples()]
     full['rounding_difference']=full.value-full.supplied_rounded
     assert full.rounding_difference.abs().max()<=.00500001
-    full.to_csv(ROOT/'outputs/audit/official_full_precision_factor_check.csv',index=False)
+    full.to_csv(ROOT/'outputs/checks/official_full_precision_factor_check.csv',index=False)
     factors=full.pivot(index=['year','category'],columns='pathway',values='value').reset_index()
     factors=factors.rename(columns={'enteric':'enteric_kg_ch4_head_year','manure':'manure_kg_ch4_head_year'})
     factors['total_kg_ch4_head_year']=factors.enteric_kg_ch4_head_year+factors.manure_kg_ch4_head_year
@@ -85,7 +85,7 @@ def main():
         'national_incalf_dairy_share':mixture.dairy_incalf/(mixture.dairy_incalf+mixture.beef_incalf)}).reset_index(drop=True)
     mix.to_csv(ROOT/'data/external/epa_national_composition_assumptions.csv',index=False)
     benchmark=[]
-    with zipfile.ZipFile(folder/'IRL-CRT-2026-V1.0.zip') as z:
+    with zipfile.ZipFile(INPUTS/'epa/crt_2026/IRL-CRT-2026-V1.0.zip') as z:
         for year in range(2000,2025):
             w=load_workbook(io.BytesIO(z.read(f'IRL-CRT-2026-V1.0-{year}.xlsx')),read_only=True,data_only=True)
             both=activity.loc[activity.year.eq(year)].merge(factors.loc[factors.year.eq(year)],on=['year','category'],validate='one_to_one')
@@ -101,7 +101,7 @@ def main():
             w.close()
     workbook.close()
     b=pd.DataFrame(benchmark)
-    b.to_csv(ROOT/'outputs/audit/national_inventory_reconstruction.csv',index=False)
+    b.to_csv(ROOT/'outputs/checks/national_inventory_reconstruction.csv',index=False)
     passed=bool(np.allclose(b.computed_kt_ch4,b.reported_kt_ch4,rtol=1e-7,atol=1e-8))
     report=dict(official_full_precision_values=550,max_rounding_difference=float(full.rounding_difference.abs().max()),
         national_year_pathway_checks=len(b),national_replication_passed=passed,
@@ -109,8 +109,8 @@ def main():
         max_absolute_relative_difference=float(b.relative_difference.abs().max()),
         max_population_difference_thousand=float(b.population_difference_thousand.abs().max()),
         interpretation='National inventory arithmetic verified; farm distributions/exposure still assumptions',
-        full_precision_factor_source_sha256=sha256(archive),crt_source_sha256=sha256(folder/'IRL-CRT-2026-V1.0.zip'))
-    write_json(ROOT/'outputs/audit/official_inventory_replication.json',report)
+        full_precision_factor_source_sha256=sha256(archive),crt_source_sha256=sha256(INPUTS/'epa/crt_2026/IRL-CRT-2026-V1.0.zip'))
+    write_json(ROOT/'outputs/checks/official_inventory_replication.json',report)
     print(report)
     assert passed,'Inspect national_inventory_reconstruction.csv before relying on factors.'
 

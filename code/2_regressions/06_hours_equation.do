@@ -1,7 +1,7 @@
 * Leisure extension: within-farm response of hours worked to stocking rate.
 * Same eligible 2000-2024 panel and regressors as the Stage 1 core equations;
 * FE within slope (identical to the CRE within slope); farm-clustered SEs.
-version 19
+version `=min(19, c(stata_version))'  // Stata 16 or newer; runs as Stata 19 where available
 clear all
 set more off
 capture log close _all
@@ -22,6 +22,7 @@ foreach system in SO1 SO2A SO2B {
 postclose `pp'
 use "`result'", clear
 list
+capture mkdir "outputs/behaviour_v1"   // stage 4 also uses this folder
 export delimited using "outputs/behaviour_v1/hours_equation.csv", replace
 display as result "HOURS_EQUATION_COMPLETE"
 log close

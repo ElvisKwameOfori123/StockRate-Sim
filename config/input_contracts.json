@@ -1,7 +1,7 @@
 {
   "status": "official_price_and_inventory_importers_implemented_conditional_farm_proxy_policy_contracts_planned",
   "annual_price_table": {
-    "current_implementation": "code/1_data_preparation/09_prices_and_cpi.py",
+    "current_implementation": "code/1_data_preparation/08_prices_and_cpi.py",
     "current_catalogue": "data/external/annual_prices_cso_linked_long.csv",
     "current_status": "25_CPI_years_verified_11_explicitly_linked_official_indices_2000_2024",
     "suggested_path": "data/external/annual_price_inputs.csv",
@@ -18,7 +18,7 @@
     "required_fields_per_source": ["source_id", "publisher", "table_code", "source_url_or_document", "retrieval_date", "unit_definition", "coverage", "revision_or_vintage", "processing_notes"]
   },
   "methane_factor_table": {
-    "current_implementation": "code/1_data_preparation/11_methane_basis.py",
+    "current_implementation": "code/1_data_preparation/10_methane_basis.py",
     "current_catalogue": "data/external/methane_factors_2026_official_precision.csv",
     "current_status": "full_precision_official_coefficients_50_national_totals_reproduced_conditional_farm_composition_scenarios",
     "suggested_path": "data/external/methane_factors.csv",

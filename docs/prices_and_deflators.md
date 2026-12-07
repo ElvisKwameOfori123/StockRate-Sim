@@ -36,7 +36,7 @@ credible identification. Farm exposure interactions need separate justification.
 - IFT-BioSim `IFT_BioSim_CPI_2000_2024.csv`: annual CPI and real-2024 factors.
 
 Neither IFT-BioSim file is read by the current model: the CPI is CSO CPA01 (identical in every year,
-`outputs/audit/cpi_official_verification.csv`) and the agricultural indices are CSO AHA02–AHA05.
+`config/official_tables/cpi_official_verification.csv`, copied to `outputs/checks/`) and the agricultural indices are CSO AHA02–AHA05.
 - Hybrid `pricesadded.do`: absolute annual milk/R3 steer prices to 2020; beef
   2003/2004 explicitly estimated. Do not label this complete official 2000-2024 data.
 

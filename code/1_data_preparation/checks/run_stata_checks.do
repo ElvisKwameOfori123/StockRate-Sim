@@ -19,7 +19,7 @@ if !_rc {
     do "`root'/code/1_data_preparation/checks/validate_accounts.do" "`root'"
 }
 else {
-    display as text "Accounting dataset not yet built; run code/1_data_preparation/03_farm_accounts.py."
+    display as text "Accounting dataset not yet built; run code/1_data_preparation/02_farm_accounts.py."
 }
 capture confirm file "`root'/data/processed/nfs_model_foundation_v0_3.dta"
 if !_rc {

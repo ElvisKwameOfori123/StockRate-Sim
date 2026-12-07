@@ -1,7 +1,7 @@
 """Audit saved CRE/FE estimates and export explicit CRE economic responses."""
 import sys,json,hashlib
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'.runtime'))
+ROOT=Path(__file__).resolve().parents[2]
 import pandas as pd
 import numpy as np
 OUT=ROOT/'outputs/stage1_review';NEW=OUT/'CRE_principal';NEW.mkdir(exist_ok=True)
@@ -9,7 +9,7 @@ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 c=pd.read_csv(OUT/'CRE_FE_native_coefficients.csv')
 v=pd.read_csv(OUT/'CRE_FE_native_covariances.csv')
 i=pd.read_csv(OUT/'CRE_FE_native_intervals.csv')
-assert 'STAGE1_CRE_PROVENANCE_COMPLETED' in (ROOT/'logs/stata/12_stage1_CRE_provenance.log').read_text()
+assert 'STAGE1_CRE_PROVENANCE_COMPLETED' in (ROOT/'logs/stata/04_cre_coefficients.log').read_text()
 keys=['system','target','form','parameter']
 cf=c[c.estimator=='FE'].merge(c[c.estimator=='CRE'],on=keys,suffixes=('_FE','_CRE'),validate='one_to_one')
 cf['coefficient_gap']=cf.coefficient_CRE-cf.coefficient_FE
@@ -57,7 +57,7 @@ summary=[]
 for (s,t),g in ci.groupby(['system','target']):
  vg=vf[(vf.system==s)&(vf.target==t)]
  summary.append(dict(system=s,target=t,max_abs_slope_gap=float(cf[(cf.system==s)&(cf.target==t)].coefficient_gap.abs().max()),max_abs_covariance_gap=float(vg.covariance_gap.abs().max()),elasticity_se_ratio=float(g.se_ratio_CRE_FE.median()),max_interval_endpoint_gap=float(max(g.lower_bound_gap.abs().max(),g.upper_bound_gap.abs().max())),FE_df=None if g.df_FE.isna().all() else float(g.df_FE.dropna().iloc[0]),CRE_df=None if g.df_CRE.isna().all() else float(g.df_CRE.dropna().iloc[0])))
-pd.DataFrame(summary).to_csv(NEW/'audit_summary_by_equation.csv',index=False)
+pd.DataFrame(summary).to_csv(ROOT/'outputs/checks/cre_audit_summary_by_equation.csv',index=False)
 report={'passed':True,'saved_models_read_only':True,'principal_estimator':'CRE','economic_equations':6,'new_regressions_estimated':0,'max_within_coefficient_gap':float(cf.coefficient_gap.abs().max()),'covariances_exactly_equal':bool(vf.covariance_gap.abs().max()<1e-12),'max_absolute_covariance_gap':float(vf.covariance_gap.abs().max()),'max_relative_elasticity_SE_difference':float((ci.se_ratio_CRE_FE-1).abs().max()),'max_interval_endpoint_gap':float(max(ci.lower_bound_gap.abs().max(),ci.upper_bound_gap.abs().max())),'max_response_ratio_account_gap_eur':float(eq.max_account_level_gap_eur.max()),'principal_intervals':'native CRE lincom covariance and reference distribution; FE intervals retained as comparison','production_counterfactuals_generated':False,'behaviour_or_policy_run':False}
 report['CRE_model_export_sha256']=sha(NEW/'economic_models_CRE_selected.json')
 report['economic_input_sha256']=sha(ROOT/'data/processed/nfs_economic_inputs_v0_7.dta')
