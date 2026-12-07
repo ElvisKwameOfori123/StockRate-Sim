@@ -1,83 +1,72 @@
 # StockRate-Sim
 
-**Testing market instruments for destocking before they are used.**
+**A farm-level microsimulation of how Irish livestock farms would respond to destocking policies.**
 
-A farm-level behavioural microsimulation model for designing market instruments that induce livestock destocking.
+StockRate-Sim tests two policy instruments before they are used: a **tax per livestock unit (LU)**
+and a **tradable cap on livestock units** (cap-and-trade). It simulates dairy and cattle farms
+from 2025 to 2030 and reports herd change, permit prices, farm income, government revenue and
+bovine methane.
 
-StockRate-Sim combines economic relationships estimated from the Teagasc National Farm Survey (NFS, 2000–2024) with adjustment preferences inferred from historical stocking-rate decisions. It simulates how dairy, cattle-rearing and cattle-other farms would respond over 2025–2030 to a livestock-unit (LU) tax and to a tradable cap on livestock units, and reports herd reductions, allowance prices and trade, farm-income incidence and government revenue. Bovine methane is reported as a consequence of destocking; methane-based obligations are included as a comparison.
+## How it works
 
-## In foresight terms
+1. **Economics (panel regressions).** Livestock output and costs are estimated against stocking
+   rate on the Teagasc National Farm Survey (NFS) panel, 2000–2024, with correlated random
+   effects (Mundlak). Fixed, random and first-difference estimators are reported as comparisons.
+2. **Alternatives.** Each farm faces 20 possible herd sizes, from half to double last year's
+   herd, each with its own output, costs, income and methane.
+3. **Behaviour (revealed preference, discrete choice).** A conditional logit is estimated on
+   the herd changes farmers **actually made** in the NFS, 2015–2024. It captures the value of
+   income, the cost of growing or shrinking the herd, farm hours (dairy) and capital (cattle).
+   It is validated on held-out farms and on 2022–2024.
+4. **Policy simulation.** The estimated choice model is applied to every 2024 farm, year by
+   year to 2030:
+   - LU taxes;
+   - LU caps (−5%, −10%, −20%), with auctioned or grandfathered permits and revenue kept or
+     returned to farmers;
+   - methane-based charges and caps as comparisons;
+   - robustness checks and 100 parameter draws.
+5. **Results.** Tables and figures for the paper and supplement.
 
-Foresight stress-tests plans against possible futures before committing to them. StockRate-Sim does
-this for two instruments, a livestock-unit tax and a tradable livestock cap. It asks how farms, with
-the preferences revealed in 25 years of their own stocking decisions, might respond over 2025–2030;
-who would bear the cost; what allowances would trade at; and what government would raise. Design
-choices (auctioned or grandfathered permits, revenue kept or recycled) can be compared in advance,
-and the farms an instrument would reach hardest are flagged early. Results are conditional
-simulations, not forecasts.
-
-## What it can be used for
-
-- Comparing a livestock-unit tax with a tradable cap before either is introduced.
-- Testing design choices: auctioned or free permits, revenue kept or returned to farmers.
-- Seeing which farm types lose most income, and which farms cut herds first.
-- Estimating permit prices, government revenue and the methane that follows from herd cuts.
-
-## Part of a strategic foresight system
-
-This model is one of my strategic foresight models for Irish agriculture, each answering one part of the question of how the sector can change. See [my profile](https://github.com/ElvisKwameOfori123) for how they fit together.
-
-## The model in six stages
-
-| Stage | Folder | What it does |
-|---|---|---|
-| 1. Data preparation | `code/1_data_preparation` | NFS panel, CPI and deflators (real 2024 EUR), official milk and beef prices, farm bovine methane from inventory factors, regression sample |
-| 2. Regressions | `code/2_regressions` | Mundlak CRE equations for livestock output and direct costs against stocking rate (FE, RE, FD as comparisons); hours equation; intra-class correlation |
-| 3. Alternatives | `code/3_alternatives` | 20 herd-size alternatives per farm-year (0.5–2.0 × last year's herd) with output, costs, family farm income and methane |
-| 4. Behaviour | `code/4_behaviour` | Conditional logit. Main model: income + principal farmer's hours (dairy) and capital-dependent resistance (cattle); income-only model as comparison; fit; taste shifters (targeting only) |
-| 5. Policy | `code/5_policy` | BAU 2025–2030; LU tax and LU cap-and-trade (auctioned or grandfathered); revenue retained or recycled; methane comparisons; robustness and 100 parameter draws |
-| 6. Results | `code/6_results` | Paper and supplement figures and tables |
-
-`code/README.md` gives one line per script.
+Results are conditional simulations, not forecasts.
 
 ## Run it
 
-Requires the input files in `inputs/` (the confidential NFS panel and public CSO and EPA sources; see `docs/DATA_REQUIREMENTS.md`), Python 3.12 with `requirements.txt`, and Stata 16 or newer. From PowerShell in the project root:
+You need the input files in `inputs/` (see `docs/DATA_REQUIREMENTS.md`), Python 3.12 with
+`requirements.txt`, and Stata 16 or newer. From PowerShell in this folder:
 
 ```powershell
-.\run_all.ps1                          # all six stages
-.\run_all.ps1 -From behaviour          # stages 4-6 (earlier outputs must exist)
-.\run_all.ps1 -From data -To data      # data preparation only
-.\run_all.ps1 -Draws 0                 # skip the ~2 h parameter draws
-.\run_all.ps1 -Engine stata            # stages 2-6 with the Stata versions in code_stata/
-.\run_all.ps1 -Engine stata -From regressions   # Stata only, from prepared data (no Python)
+.\run_all.ps1                                   # all six stages (Python and Stata)
+.\run_all.ps1 -Draws 0                          # skip the ~2 h parameter draws
+.\run_all.ps1 -Engine stata -From regressions   # stages 2-6 in Stata only, from prepared data
 ```
 
-The Stata-only run can also be started by double-clicking `RUN_STATA.bat`, or inside Stata with `do run_all_stata.do`. Stage 1 and the figures stay in Python.
-
-Logs go to `logs/python/` and `logs/stata/`. Model settings: `config/choice_set_v1.json`, `config/behaviour_v1.json`, `config/policy_v2.json`; input locations: `config/project.json` (or an ignored `config/local.json`).
+The Stata-only run can also be started by double-clicking `RUN_STATA.bat`, or inside Stata with
+`do run_all_stata.do`. Every Python step of stages 2–6 has a Stata version in `code_stata/` that
+gives the same results.
 
 ## Layout
 
 ```
-run_all.ps1                      runs the model, stage by stage
-code/1_ ... code/6_              scripts, numbered in run order
-code/1_data_preparation/checks   independent Stata/Python checks of the prepared data (run on demand)
-code/common.py                   shared paths and settings
-code/policy_engine.py            policy simulation engine used by stages 5 and 6
-code/tools/extract_nfs_subset.do keeps only the NFS variables the model uses
-code_stata/                      Stata version of every Python step of stages 2-6, same outputs (see code_stata/README.md)
-RUN_STATA.bat, run_all_stata.do  start the Stata-only run
-config/                          data paths, variable registers and model settings
-docs/                            data requirements, prices and deflators, methane mapping, variable definitions
+run_all.ps1, RUN_STATA.bat, run_all_stata.do   start the model
+code/1_data_preparation ... code/6_results     the six stages, scripts numbered in run order
+code_stata/                                    Stata version of stages 2-6
+code/tools/extract_nfs_subset.do               keeps only the NFS variables the model uses
+config/                                        model settings and variable registers
+docs/                                          data requirements, prices, methane method
 ```
 
-`data/`, `outputs/` and `logs/` are created locally when the model runs. They, and `inputs/`, are not part of the repository.
+`code/README.md` lists every script. `data/`, `outputs/` and `logs/` are created when the model
+runs.
 
 ## Data
 
-NFS microdata are confidential and are **not** included. The repository holds code and settings only; no data, farm-level files or results are distributed.
+The NFS microdata are confidential (Teagasc) and are **not** included. This repository holds
+code and settings only: no data, farm-level files or results.
 
 ## Licence
 
-GNU General Public License v3.0. See `LICENSE`. The NFS data are not covered: they remain under Teagasc terms.
+GNU General Public License v3.0 (see `LICENSE`). The NFS data are not covered and remain under
+Teagasc terms.
+
+Part of a set of strategic foresight models for Irish agriculture; see
+[my profile](https://github.com/ElvisKwameOfori123).
